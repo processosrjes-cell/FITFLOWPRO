@@ -7,602 +7,416 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{
-  --bg:#080810;
-  --bg2:#0e0e1a;
-  --bg3:#141422;
-  --bg4:#1a1a2e;
-  --bg5:#1f1f35;
-  --accent:#e8ff00;
-  --accent-dim:rgba(232,255,0,0.12);
-  --accent-border:rgba(232,255,0,0.35);
-  --text:#eeeef5;
-  --muted:#6b6b82;
-  --muted2:#4a4a60;
-  --border:rgba(255,255,255,0.06);
-  --border2:rgba(255,255,255,0.1);
-  --red:#ff3b5c;
-  --green:#00e5a0;
-  --orange:#ff8c00;
-  --blue:#3b82f6;
+  --bg:#080810;--bg2:#0e0e1a;--bg3:#141422;--bg4:#1a1a2e;--bg5:#1f1f35;
+  --accent:#e8ff00;--adim:rgba(232,255,0,.09);--aborder:rgba(232,255,0,.28);
+  --text:#eeeef5;--muted:#6b6b82;--muted2:#3a3a52;
+  --border:rgba(255,255,255,.055);--border2:rgba(255,255,255,.09);
+  --red:#ff3b5c;--green:#00e5a0;--orange:#ff8c00;
 }
-body{
-  background:var(--bg);
-  color:var(--text);
-  font-family:'DM Sans',sans-serif;
-  min-height:100vh;
-  overflow-x:hidden;
-}
-/* grain */
-body::after{
-  content:'';position:fixed;inset:0;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
-  pointer-events:none;z-index:0;opacity:.5;
-}
-
-/* SCROLLBAR */
-::-webkit-scrollbar{width:4px}
-::-webkit-scrollbar-track{background:var(--bg2)}
-::-webkit-scrollbar-thumb{background:var(--bg5);border-radius:2px}
+body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;min-height:100vh;overflow-x:hidden}
+body::after{content:'';position:fixed;inset:0;opacity:.28;pointer-events:none;z-index:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='250' height='250'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='250' height='250' filter='url(%23n)' opacity='.045'/%3E%3C/svg%3E")}
+::-webkit-scrollbar{width:4px}::-webkit-scrollbar-track{background:var(--bg2)}::-webkit-scrollbar-thumb{background:var(--bg5);border-radius:2px}
 
 /* HEADER */
-header{
-  position:sticky;top:0;z-index:200;
-  background:rgba(8,8,16,0.92);
-  backdrop-filter:blur(16px);
-  border-bottom:1px solid var(--border);
-  padding:0 1.5rem;
-  height:60px;
-  display:flex;align-items:center;justify-content:space-between;
-}
-.logo{
-  font-family:'Bebas Neue',sans-serif;
-  font-size:1.7rem;letter-spacing:0.08em;color:var(--text);
-  display:flex;align-items:center;gap:0.5rem;
-}
+header{position:sticky;top:0;z-index:200;background:rgba(8,8,16,.95);backdrop-filter:blur(18px);border-bottom:1px solid var(--border);padding:0 1.5rem;height:60px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-family:'Bebas Neue',sans-serif;font-size:1.7rem;letter-spacing:.08em;display:flex;align-items:center;gap:.35rem}
 .logo span{color:var(--accent)}
-.logo sub{font-family:'DM Sans',sans-serif;font-size:0.6rem;font-weight:600;letter-spacing:0.12em;color:var(--muted);text-transform:uppercase;margin-left:-2px;vertical-align:3px}
-
-.header-actions{display:flex;gap:0.5rem}
-.hbtn{
-  padding:0.4rem 1rem;border-radius:8px;
-  font-size:0.78rem;font-weight:600;cursor:pointer;
-  border:1px solid var(--border2);background:var(--bg3);
-  color:var(--muted);font-family:'DM Sans',sans-serif;
-  transition:all .2s;letter-spacing:0.03em;
-}
-.hbtn:hover{color:var(--text);border-color:var(--border2)}
-.hbtn.admin-btn{border-color:var(--accent-border);color:var(--accent)}
-.hbtn.admin-btn:hover{background:var(--accent-dim)}
+.logo sub{font-family:'DM Sans',sans-serif;font-size:.52rem;font-weight:700;letter-spacing:.14em;color:var(--muted);text-transform:uppercase;vertical-align:4px}
+.hdr-r{display:flex;gap:.42rem;align-items:center}
+.hbtn{padding:.35rem .9rem;border-radius:8px;font-size:.74rem;font-weight:600;cursor:pointer;border:1px solid var(--border2);background:var(--bg3);color:var(--muted);font-family:'DM Sans',sans-serif;transition:all .2s}
+.hbtn:hover{color:var(--text)}
+.hbtn.ac{border-color:var(--aborder);color:var(--accent);background:var(--adim)}
+.uchip{display:flex;align-items:center;gap:.42rem;background:var(--bg3);border:1px solid var(--border2);border-radius:100px;padding:.24rem .78rem .24rem .3rem;font-size:.75rem;font-weight:600}
+.uav{width:24px;height:24px;border-radius:50%;background:var(--accent);color:#08080f;font-size:.64rem;font-weight:800;display:flex;align-items:center;justify-content:center}
 
 /* VIEWS */
-.view{display:none;animation:fadeIn .3s ease}
+.view{display:none;animation:fUp .25s ease}
 .view.active{display:block}
-@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes fUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 
-/* ============ HOME ============ */
-.day-hero{
-  padding:2.5rem 1.5rem 1.5rem;
-  position:relative;overflow:hidden;
-}
-.day-hero::before{
-  content:'';position:absolute;top:-60px;right:-80px;
-  width:400px;height:400px;border-radius:50%;
-  background:radial-gradient(circle,rgba(232,255,0,0.06) 0%,transparent 70%);
-  pointer-events:none;
-}
-.day-label{
-  display:inline-flex;align-items:center;gap:0.5rem;
-  background:var(--accent-dim);border:1px solid var(--accent-border);
-  color:var(--accent);font-size:0.7rem;font-weight:700;
-  letter-spacing:0.12em;text-transform:uppercase;
-  padding:0.35rem 1rem;border-radius:100px;margin-bottom:1.25rem;
-}
-.day-hero h1{
-  font-family:'Bebas Neue',sans-serif;
-  font-size:clamp(2.8rem,8vw,5rem);
-  line-height:.95;letter-spacing:0.03em;margin-bottom:.75rem;
-}
-.day-hero h1 em{color:var(--accent);font-style:normal}
-.day-subtitle{color:var(--muted);font-size:1rem;line-height:1.6;max-width:480px}
+/* LOADING */
+.ls{position:fixed;inset:0;background:var(--bg);z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem}
+.ls-logo{font-family:'Bebas Neue',sans-serif;font-size:2.3rem;letter-spacing:.08em}
+.ls-logo span{color:var(--accent)}
+.spin{width:32px;height:32px;border:3px solid var(--border2);border-top-color:var(--accent);border-radius:50%;animation:rot .7s linear infinite}
+@keyframes rot{to{transform:rotate(360deg)}}
 
-/* REST DAY */
-.rest-screen{
-  text-align:center;padding:5rem 2rem;
-}
-.rest-icon{font-size:4rem;margin-bottom:1.5rem}
-.rest-screen h2{font-family:'Bebas Neue',sans-serif;font-size:2.5rem;letter-spacing:.05em;margin-bottom:.75rem}
-.rest-screen p{color:var(--muted);max-width:360px;margin:0 auto;line-height:1.7}
+/* AUTH */
+.auth-pg{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:2rem;background:var(--bg)}
+.auth-card{background:var(--bg2);border:1px solid var(--border2);border-radius:22px;padding:2.4rem;max-width:390px;width:100%;position:relative;overflow:hidden}
+.auth-card::before{content:'';position:absolute;top:-70px;right:-70px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(232,255,0,.07),transparent 70%);pointer-events:none}
+.auth-logo{font-family:'Bebas Neue',sans-serif;font-size:2rem;letter-spacing:.08em}
+.auth-logo span{color:var(--accent)}
+.auth-sub{color:var(--muted);font-size:.8rem;margin-bottom:1.55rem;margin-top:.15rem}
+.atabs{display:flex;background:var(--bg4);border-radius:10px;padding:.22rem;margin-bottom:1.3rem}
+.atab{flex:1;padding:.44rem;border-radius:8px;font-size:.77rem;font-weight:600;cursor:pointer;border:none;background:transparent;color:var(--muted);font-family:'DM Sans',sans-serif;transition:all .2s;text-align:center}
+.atab.on{background:var(--bg5);color:var(--text)}
 
-/* DAY NAV */
-.day-nav{
-  display:flex;gap:0.4rem;padding:0 1.5rem 1.5rem;overflow-x:auto;
-  scrollbar-width:none;
-}
-.day-nav::-webkit-scrollbar{display:none}
-.day-pill{
-  flex-shrink:0;padding:.45rem 1.1rem;border-radius:100px;
-  background:var(--bg3);border:1px solid var(--border);
-  font-size:.78rem;font-weight:600;cursor:pointer;
-  color:var(--muted);transition:all .2s;white-space:nowrap;
-  font-family:'DM Sans',sans-serif;
-}
-.day-pill:hover{color:var(--text);border-color:var(--border2)}
-.day-pill.today{
-  background:var(--accent-dim);border-color:var(--accent-border);
-  color:var(--accent);
-}
+/* PENDING */
+.pend-card{background:var(--bg2);border:1px solid var(--aborder);border-radius:22px;padding:2.4rem;max-width:390px;width:100%;text-align:center}
+.pend-icon{font-size:3rem;margin-bottom:1.1rem}
+.pend-card h2{font-family:'Bebas Neue',sans-serif;font-size:1.7rem;letter-spacing:.05em;margin-bottom:.6rem}
+.pend-card p{color:var(--muted);font-size:.84rem;line-height:1.75}
+.pend-card strong{color:var(--accent)}
 
-/* WORKOUT BLOCKS */
-.blocks-wrap{padding:0 1.5rem 4rem;max-width:1100px;margin:0 auto}
-
-.block-section{margin-bottom:2.5rem}
-.block-header{
-  display:flex;align-items:center;gap:.75rem;margin-bottom:1.25rem;
-  padding-bottom:.75rem;border-bottom:1px solid var(--border);
-}
-.block-icon{font-size:1.4rem}
-.block-title{font-family:'Bebas Neue',sans-serif;font-size:1.4rem;letter-spacing:.05em}
-.block-count{
-  margin-left:auto;font-size:.72rem;font-weight:600;
-  color:var(--muted);background:var(--bg4);
-  padding:.2rem .7rem;border-radius:100px;border:1px solid var(--border);
-}
-
-.exercises-grid{
-  display:grid;
-  grid-template-columns:repeat(auto-fill,minmax(260px,1fr));
-  gap:1rem;
-}
-
-/* EXERCISE CARD */
-.ex-card{
-  background:var(--bg2);border:1px solid var(--border2);
-  border-radius:14px;overflow:hidden;cursor:pointer;
-  transition:all .25s;position:relative;
-}
-.ex-card:hover{
-  transform:translateY(-3px);
-  border-color:var(--accent-border);
-  box-shadow:0 16px 40px rgba(0,0,0,.5);
-}
-.ex-card::before{
-  content:'';position:absolute;inset:0;border-radius:14px;
-  background:linear-gradient(135deg,rgba(232,255,0,0.03) 0%,transparent 60%);
-  pointer-events:none;opacity:0;transition:opacity .25s;
-}
-.ex-card:hover::before{opacity:1}
-
-.ex-thumb{
-  width:100%;aspect-ratio:16/9;
-  background:var(--bg4);position:relative;overflow:hidden;
-}
-.ex-thumb img{width:100%;height:100%;object-fit:cover;display:block}
-.ex-thumb-placeholder{
-  width:100%;height:100%;display:flex;
-  align-items:center;justify-content:center;
-  font-size:2.5rem;
-  background:linear-gradient(135deg,var(--bg4),var(--bg5));
-}
-.play-hover{
-  position:absolute;inset:0;
-  background:rgba(0,0,0,.55);
-  display:flex;align-items:center;justify-content:center;
-  opacity:0;transition:opacity .2s;
-}
-.ex-card:hover .play-hover{opacity:1}
-.play-circle{
-  width:52px;height:52px;border-radius:50%;
-  background:var(--accent);display:flex;
-  align-items:center;justify-content:center;
-  font-size:1.2rem;color:#08080f;
-}
-.yt-badge{
-  position:absolute;bottom:8px;right:8px;
-  background:rgba(255,0,0,.85);color:#fff;
-  font-size:.6rem;font-weight:700;letter-spacing:.05em;
-  padding:.15rem .5rem;border-radius:4px;text-transform:uppercase;
-}
-.ex-body{padding:1rem 1.1rem 1.1rem}
-.ex-name{font-weight:700;font-size:.95rem;line-height:1.3;margin-bottom:.35rem}
-.ex-detail{
-  display:flex;gap:.75rem;flex-wrap:wrap;margin-top:.6rem;
-}
-.ex-chip{
-  font-size:.7rem;font-weight:600;
-  padding:.2rem .65rem;border-radius:100px;
-}
-.chip-sets{background:rgba(59,130,246,.12);color:#7eb3ff}
-.chip-reps{background:rgba(0,229,160,.1);color:var(--green)}
-.chip-rest{background:rgba(255,140,0,.1);color:var(--orange)}
-.chip-tip{background:rgba(255,59,92,.1);color:var(--red)}
-.ex-obs{font-size:.78rem;color:var(--muted);line-height:1.6;margin-top:.5rem}
-
-/* SEARCHING indicator */
-.searching-badge{
-  position:absolute;bottom:8px;left:8px;
-  background:rgba(0,0,0,.75);color:var(--muted);
-  font-size:.6rem;padding:.15rem .5rem;border-radius:4px;
-  display:flex;align-items:center;gap:.3rem;
-}
-.spin{animation:spin 1s linear infinite;display:inline-block}
-@keyframes spin{to{transform:rotate(360deg)}}
-
-/* ============ PLAYER ============ */
-.player-wrap{max-width:1100px;margin:0 auto;padding:1.5rem}
-.back-btn{
-  display:inline-flex;align-items:center;gap:.5rem;
-  background:var(--bg3);border:1px solid var(--border2);
-  color:var(--muted);padding:.45rem 1rem;border-radius:8px;
-  cursor:pointer;font-size:.82rem;font-family:'DM Sans',sans-serif;
-  transition:all .2s;margin-bottom:1.5rem;
-}
-.back-btn:hover{color:var(--text)}
-.player-layout{display:grid;grid-template-columns:1fr 340px;gap:1.75rem}
-@media(max-width:820px){.player-layout{grid-template-columns:1fr}}
-.yt-frame{
-  width:100%;aspect-ratio:16/9;border-radius:14px;
-  overflow:hidden;background:var(--bg3);border:1px solid var(--border2);
-}
-.yt-frame iframe{width:100%;height:100%;border:none;display:block}
-.yt-frame .frame-empty{
-  width:100%;height:100%;
-  display:flex;flex-direction:column;align-items:center;justify-content:center;
-  gap:1rem;color:var(--muted);font-size:.9rem;
-}
-.yt-frame .frame-empty .big{font-size:3rem}
-.player-meta{margin-top:1.25rem}
-.p-category{
-  font-size:.68rem;font-weight:700;letter-spacing:.12em;
-  text-transform:uppercase;color:var(--accent);margin-bottom:.5rem;
-}
-.p-name{
-  font-family:'Bebas Neue',sans-serif;
-  font-size:2rem;letter-spacing:.04em;line-height:1.1;margin-bottom:.75rem;
-}
-.p-chips{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:.75rem}
-.p-obs{color:var(--muted);font-size:.88rem;line-height:1.8}
-
-.side-card{
-  background:var(--bg2);border:1px solid var(--border2);
-  border-radius:14px;padding:1.1rem;
-}
-.side-title{
-  font-size:.68rem;font-weight:700;letter-spacing:.1em;
-  text-transform:uppercase;color:var(--muted);margin-bottom:1rem;
-}
-.rel-item{
-  display:flex;gap:.75rem;align-items:center;
-  padding:.65rem 0;border-bottom:1px solid var(--border);
-  cursor:pointer;transition:all .2s;border-radius:6px;
-}
-.rel-item:last-child{border-bottom:none}
-.rel-item:hover{padding-left:.5rem}
-.rel-thumb-sm{
-  width:68px;height:42px;border-radius:6px;
-  background:var(--bg4);flex-shrink:0;overflow:hidden;
-  display:flex;align-items:center;justify-content:center;font-size:1.1rem;
-}
-.rel-thumb-sm img{width:100%;height:100%;object-fit:cover}
-.rel-name{font-size:.82rem;font-weight:600;line-height:1.3}
-.rel-block{font-size:.65rem;color:var(--accent);font-weight:600;letter-spacing:.06em;text-transform:uppercase;margin-bottom:.15rem}
-
-/* ============ ADMIN ============ */
-.admin-wrap{max-width:960px;margin:0 auto;padding:1.5rem}
-.admin-top-bar{
-  display:flex;align-items:center;justify-content:space-between;
-  margin-bottom:1.75rem;
-}
-.admin-top-bar h2{
-  font-family:'Bebas Neue',sans-serif;
-  font-size:2rem;letter-spacing:.06em;
-}
-.admin-top-bar p{color:var(--muted);font-size:.85rem;margin-top:.15rem}
-
-/* TABS */
-.tab-bar{
-  display:flex;gap:.25rem;background:var(--bg2);
-  border:1px solid var(--border2);border-radius:10px;
-  padding:.3rem;margin-bottom:1.5rem;overflow-x:auto;
-  scrollbar-width:none;
-}
-.tab-bar::-webkit-scrollbar{display:none}
-.tab-btn{
-  flex-shrink:0;padding:.5rem 1.1rem;border-radius:7px;
-  font-size:.8rem;font-weight:600;cursor:pointer;border:none;
-  background:transparent;color:var(--muted);
-  font-family:'DM Sans',sans-serif;
-  transition:all .2s;white-space:nowrap;
-}
-.tab-btn.active{background:var(--bg5);color:var(--text)}
-.tab-btn.active.has-content{color:var(--accent)}
-
-.tab-content{display:none}
-.tab-content.active{display:block}
-
-/* FORM CARD */
-.fcard{
-  background:var(--bg2);border:1px solid var(--border2);
-  border-radius:14px;padding:1.5rem;margin-bottom:1.25rem;
-}
-.fcard-header{
-  display:flex;align-items:center;justify-content:space-between;
-  margin-bottom:1.25rem;
-}
-.fcard-title{
-  font-family:'Bebas Neue',sans-serif;font-size:1.1rem;
-  letter-spacing:.06em;display:flex;align-items:center;gap:.5rem;
-}
-.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:.85rem}
-@media(max-width:540px){.fgrid{grid-template-columns:1fr}}
-.fg{display:flex;flex-direction:column;gap:.4rem}
-.fg.full{grid-column:1/-1}
-label{font-size:.72rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.07em}
-input[type=text],input[type=url],select,textarea{
-  background:var(--bg4);border:1px solid var(--border2);
-  color:var(--text);padding:.6rem .9rem;border-radius:9px;
-  font-size:.88rem;font-family:'DM Sans',sans-serif;
-  outline:none;transition:border-color .2s;width:100%;
-}
+/* FORMS */
+.fg{display:flex;flex-direction:column;gap:.35rem;margin-bottom:.75rem}
+label{font-size:.68rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.07em}
+input[type=text],input[type=email],input[type=password],input[type=url],select,textarea{background:var(--bg4);border:1px solid var(--border2);color:var(--text);padding:.6rem .88rem;border-radius:9px;font-size:.86rem;font-family:'DM Sans',sans-serif;outline:none;transition:border-color .2s;width:100%}
 input:focus,select:focus,textarea:focus{border-color:var(--accent)}
 input::placeholder,textarea::placeholder{color:var(--muted2)}
 select option{background:var(--bg4)}
-textarea{resize:vertical;min-height:68px}
-.ffoot{
-  display:flex;justify-content:flex-end;gap:.6rem;
-  margin-top:1.1rem;padding-top:1rem;border-top:1px solid var(--border);
-}
-.btn{
-  padding:.5rem 1.25rem;border-radius:8px;
-  font-size:.82rem;font-weight:600;cursor:pointer;border:none;
-  font-family:'DM Sans',sans-serif;transition:all .2s;
-}
-.btn-accent{background:var(--accent);color:#08080f}
-.btn-accent:hover{filter:brightness(1.1);transform:translateY(-1px)}
-.btn-ghost{background:var(--bg4);color:var(--muted);border:1px solid var(--border2)}
-.btn-ghost:hover{color:var(--text)}
-.btn-red{background:rgba(255,59,92,.12);color:var(--red);border:1px solid rgba(255,59,92,.25)}
-.btn-red:hover{background:rgba(255,59,92,.22)}
-.btn-sm{padding:.32rem .8rem;font-size:.74rem}
+textarea{resize:vertical;min-height:66px}
+.btn{padding:.52rem 1.2rem;border-radius:9px;font-size:.82rem;font-weight:600;cursor:pointer;border:none;font-family:'DM Sans',sans-serif;transition:all .2s}
+.btn-a{background:var(--accent);color:#08080f;width:100%;margin-top:.18rem}
+.btn-a:hover{filter:brightness(1.08)}
+.btn-g{background:var(--bg4);color:var(--muted);border:1px solid var(--border2)}
+.btn-g:hover{color:var(--text)}
+.btn-r{background:rgba(255,59,92,.11);color:var(--red);border:1px solid rgba(255,59,92,.2)}
+.btn-r:hover{background:rgba(255,59,92,.2)}
+.btn-gr{background:rgba(0,229,160,.1);color:var(--green);border:1px solid rgba(0,229,160,.22)}
+.btn-gr:hover{background:rgba(0,229,160,.2)}
+.btn-sm{padding:.3rem .8rem;font-size:.72rem}
+.aerr{background:rgba(255,59,92,.09);border:1px solid rgba(255,59,92,.22);color:var(--red);padding:.52rem .88rem;border-radius:8px;font-size:.78rem;margin-top:.65rem;display:none}
 
-/* EXERCISE LIST IN ADMIN */
-.ex-list-item{
-  background:var(--bg3);border:1px solid var(--border);
-  border-radius:10px;padding:.85rem 1rem;
-  display:flex;align-items:center;gap:.85rem;margin-bottom:.6rem;
-  transition:border-color .2s;
-}
-.ex-list-item:hover{border-color:var(--border2)}
-.ex-list-thumb{
-  width:72px;height:44px;border-radius:7px;
-  background:var(--bg5);flex-shrink:0;overflow:hidden;
-  display:flex;align-items:center;justify-content:center;font-size:1.2rem;
-}
-.ex-list-thumb img{width:100%;height:100%;object-fit:cover}
-.ex-list-info{flex:1;min-width:0}
-.ex-list-name{font-weight:600;font-size:.88rem;margin-bottom:.15rem}
-.ex-list-meta{font-size:.72rem;color:var(--muted);
-  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-.ex-list-actions{display:flex;gap:.4rem;flex-shrink:0}
+/* HOME */
+.day-hero{padding:2.4rem 1.5rem 1.2rem;position:relative;overflow:hidden}
+.day-hero::before{content:'';position:absolute;top:-60px;right:-70px;width:340px;height:340px;border-radius:50%;background:radial-gradient(circle,rgba(232,255,0,.055),transparent 70%);pointer-events:none}
+.dlabel{display:inline-flex;align-items:center;gap:.45rem;background:var(--adim);border:1px solid var(--aborder);color:var(--accent);font-size:.66rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:.28rem .95rem;border-radius:100px;margin-bottom:1.1rem}
+.day-hero h1{font-family:'Bebas Neue',sans-serif;font-size:clamp(2.4rem,7vw,4.2rem);line-height:.95;letter-spacing:.03em;margin-bottom:.55rem}
+.day-hero h1 em{color:var(--accent);font-style:normal}
+.dsub{color:var(--muted);font-size:.9rem;line-height:1.65;max-width:420px}
+.dnav{display:flex;gap:.35rem;padding:0 1.5rem 1.4rem;overflow-x:auto;scrollbar-width:none}
+.dnav::-webkit-scrollbar{display:none}
+.dpill{flex-shrink:0;padding:.37rem .92rem;border-radius:100px;background:var(--bg3);border:1px solid var(--border);font-size:.73rem;font-weight:600;cursor:pointer;color:var(--muted);transition:all .2s;white-space:nowrap;font-family:'DM Sans',sans-serif}
+.dpill:hover{color:var(--text);border-color:var(--border2)}
+.dpill.today{background:var(--adim);border-color:var(--aborder);color:var(--accent)}
+.bwrap{padding:0 1.5rem 4rem;max-width:1100px;margin:0 auto}
+.bsec{margin-bottom:2.4rem}
+.bhdr{display:flex;align-items:center;gap:.65rem;margin-bottom:1.1rem;padding-bottom:.6rem;border-bottom:1px solid var(--border)}
+.bicon{font-size:1.25rem}
+.btitle{font-family:'Bebas Neue',sans-serif;font-size:1.25rem;letter-spacing:.05em}
+.bcnt{margin-left:auto;font-size:.65rem;font-weight:600;color:var(--muted);background:var(--bg4);padding:.14rem .6rem;border-radius:100px;border:1px solid var(--border)}
+.exgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:.9rem}
 
-/* DAY HEADER IN ADMIN */
-.day-admin-header{
-  display:flex;align-items:center;justify-content:space-between;
-  background:var(--bg3);border:1px solid var(--border2);
-  border-radius:10px;padding:.9rem 1.1rem;margin-bottom:.85rem;
-}
-.day-admin-name{font-family:'Bebas Neue',sans-serif;font-size:1.1rem;letter-spacing:.05em}
-.day-admin-info{font-size:.75rem;color:var(--muted);margin-top:.1rem}
+/* EXERCISE CARD */
+.exc{background:var(--bg2);border:1px solid var(--border2);border-radius:14px;overflow:hidden;cursor:pointer;transition:all .25s;position:relative}
+.exc:hover{transform:translateY(-3px);border-color:var(--aborder);box-shadow:0 14px 36px rgba(0,0,0,.5)}
+.exth{width:100%;aspect-ratio:16/9;background:var(--bg4);position:relative;overflow:hidden}
+.exth img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s}
+.exc:hover .exth img{transform:scale(1.04)}
+.exph{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:2.3rem;background:linear-gradient(135deg,var(--bg4),var(--bg5))}
+.pov{position:absolute;inset:0;background:rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .2s}
+.exc:hover .pov{opacity:1}
+.pc{width:48px;height:48px;border-radius:50%;background:var(--accent);display:flex;align-items:center;justify-content:center;font-size:1.1rem;color:#08080f;font-weight:700}
+.ytb{position:absolute;bottom:7px;right:7px;background:rgba(255,0,0,.88);color:#fff;font-size:.56rem;font-weight:700;letter-spacing:.05em;padding:.12rem .46rem;border-radius:4px}
+.exbd{padding:.88rem .98rem .98rem}
+.exnm{font-weight:700;font-size:.9rem;line-height:1.3;margin-bottom:.32rem}
+.chips{display:flex;gap:.42rem;flex-wrap:wrap;margin-top:.42rem}
+.chip{font-size:.65rem;font-weight:600;padding:.14rem .55rem;border-radius:100px}
+.cs{background:rgba(59,130,246,.11);color:#7eb3ff}
+.cr{background:rgba(0,229,160,.09);color:var(--green)}
+.ct{background:rgba(255,140,0,.1);color:var(--orange)}
+.exobs{font-size:.73rem;color:var(--muted);line-height:1.65;margin-top:.4rem}
 
-/* REST TOGGLE */
-.toggle-wrap{display:flex;align-items:center;gap:.75rem}
-.toggle{
-  width:44px;height:24px;background:var(--bg5);
-  border-radius:100px;position:relative;cursor:pointer;
-  border:1px solid var(--border2);transition:background .2s;
-}
-.toggle.on{background:var(--accent)}
-.toggle::after{
-  content:'';position:absolute;top:3px;left:3px;
-  width:16px;height:16px;border-radius:50%;
-  background:#fff;transition:left .2s;
-}
-.toggle.on::after{left:23px;background:#08080f}
-.toggle-label{font-size:.78rem;color:var(--muted);font-weight:500}
+/* REST */
+.rst{text-align:center;padding:5rem 2rem}
+.ricon{font-size:3.4rem;margin-bottom:1.2rem}
+.rst h2{font-family:'Bebas Neue',sans-serif;font-size:2.1rem;letter-spacing:.05em;margin-bottom:.55rem}
+.rst p{color:var(--muted);max-width:300px;margin:0 auto;line-height:1.7}
 
-/* BLOCK MANAGER */
-.block-manage{
-  background:var(--bg4);border:1px solid var(--border);
-  border-radius:10px;padding:.85rem 1rem;margin-bottom:.6rem;
+/* PLAYER */
+.plwrap{max-width:1100px;margin:0 auto;padding:1.5rem}
+.bbtn{display:inline-flex;align-items:center;gap:.45rem;background:var(--bg3);border:1px solid var(--border2);color:var(--muted);padding:.37rem .88rem;border-radius:8px;cursor:pointer;font-size:.77rem;font-family:'DM Sans',sans-serif;transition:all .2s;margin-bottom:1.3rem}
+.bbtn:hover{color:var(--text)}
+.pllayout{display:grid;grid-template-columns:1fr 300px;gap:1.6rem}
+@media(max-width:800px){.pllayout{grid-template-columns:1fr}}
+/* O player container tem posição relative e padding-top para ratio 16:9 */
+.yt-container{
+  width:100%;
+  position:relative;
+  padding-top:56.25%; /* 16:9 ratio */
+  border-radius:14px;
+  overflow:hidden;
+  background:#000;
+  border:1px solid var(--border2);
 }
-.block-manage-header{display:flex;align-items:center;gap:.75rem}
-.block-manage-name{font-weight:600;font-size:.9rem}
-.block-manage-count{font-size:.72rem;color:var(--muted)}
-.block-manage-actions{margin-left:auto;display:flex;gap:.4rem}
+.yt-container > *,
+.yt-container iframe,
+.yt-container #ytPlayerInner {
+  position:absolute;
+  top:0;left:0;
+  width:100%;height:100%;
+  border:none;
+}
+/* O div que o YT.Player cria internamente também precisa ser 100% */
+.yt-container #ytPlayerInner iframe {
+  position:absolute;
+  top:0;left:0;
+  width:100% !important;
+  height:100% !important;
+  border:none;
+}
+.pmeta{margin-top:1.15rem}
+.pcat{font-size:.63rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:.4rem}
+.pnm{font-family:'Bebas Neue',sans-serif;font-size:1.8rem;letter-spacing:.04em;line-height:1.1;margin-bottom:.62rem}
+.pchips{display:flex;gap:.42rem;flex-wrap:wrap;margin-bottom:.62rem}
+.pobs{color:var(--muted);font-size:.83rem;line-height:1.8}
+.scard{background:var(--bg2);border:1px solid var(--border2);border-radius:14px;padding:.95rem}
+.stitle{font-size:.63rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:.82rem}
+.reli{display:flex;gap:.65rem;align-items:center;padding:.55rem 0;border-bottom:1px solid var(--border);cursor:pointer;transition:all .2s}
+.reli:last-child{border-bottom:none}
+.reli:hover{padding-left:.4rem}
+.relth{width:62px;height:38px;border-radius:6px;background:var(--bg4);flex-shrink:0;overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:1rem}
+.relth img{width:100%;height:100%;object-fit:cover}
+.relb{font-size:.6rem;color:var(--accent);font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin-bottom:.1rem}
+.reln{font-size:.78rem;font-weight:600;line-height:1.3}
+
+/* ADMIN */
+.adwrap{max-width:1000px;margin:0 auto;padding:1.5rem}
+.adtop{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:1.5rem;gap:1rem;flex-wrap:wrap}
+.adtop h2{font-family:'Bebas Neue',sans-serif;font-size:1.8rem;letter-spacing:.06em}
+.adtop p{color:var(--muted);font-size:.79rem;margin-top:.12rem}
+.tabbar{display:flex;gap:.2rem;background:var(--bg2);border:1px solid var(--border2);border-radius:10px;padding:.23rem;margin-bottom:1.3rem;overflow-x:auto;scrollbar-width:none}
+.tabbar::-webkit-scrollbar{display:none}
+.tbtn{flex-shrink:0;padding:.43rem .92rem;border-radius:7px;font-size:.75rem;font-weight:600;cursor:pointer;border:none;background:transparent;color:var(--muted);font-family:'DM Sans',sans-serif;transition:all .2s;white-space:nowrap}
+.tbtn.on{background:var(--bg5);color:var(--text)}
+.tbtn.has{color:var(--accent)}
+.tbtn.ntf{color:var(--orange);position:relative}
+.tbtn.ntf::after{content:'';position:absolute;top:5px;right:5px;width:6px;height:6px;border-radius:50%;background:var(--orange)}
+.fcard{background:var(--bg2);border:1px solid var(--border2);border-radius:14px;padding:1.3rem;margin-bottom:.9rem}
+.fchd{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.1rem;flex-wrap:wrap;gap:.45rem}
+.fct{font-family:'Bebas Neue',sans-serif;font-size:1rem;letter-spacing:.06em;display:flex;align-items:center;gap:.4rem}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:.75rem}
+@media(max-width:520px){.fgrid{grid-template-columns:1fr}}
+.fg.full{grid-column:1/-1}
+.ffoot{display:flex;justify-content:flex-end;gap:.46rem;margin-top:.85rem;padding-top:.8rem;border-top:1px solid var(--border);flex-wrap:wrap}
+.exli{background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:.72rem .88rem;display:flex;align-items:center;gap:.72rem;margin-bottom:.48rem;transition:border-color .2s}
+.exli:hover{border-color:var(--border2)}
+.exlth{width:66px;height:40px;border-radius:7px;background:var(--bg5);flex-shrink:0;overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:1.05rem}
+.exlth img{width:100%;height:100%;object-fit:cover}
+.exli-info{flex:1;min-width:0}
+.exli-name{font-weight:600;font-size:.83rem;margin-bottom:.1rem}
+.exli-meta{font-size:.67rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.exli-act{display:flex;gap:.3rem;flex-shrink:0}
+.togrow{display:flex;align-items:center;gap:.6rem}
+.tog{width:38px;height:20px;background:var(--bg5);border-radius:100px;position:relative;cursor:pointer;border:1px solid var(--border2);transition:background .2s;flex-shrink:0}
+.tog.on{background:var(--accent)}
+.tog::after{content:'';position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;background:#fff;transition:left .2s}
+.tog.on::after{left:20px;background:#08080f}
+.toglbl{font-size:.76rem;color:var(--muted);font-weight:500}
+.ablockrow{display:flex;gap:.45rem;align-items:flex-end;margin-bottom:.72rem;flex-wrap:wrap}
+.ablockrow input{flex:1;min-width:120px}
+
+/* ALUNOS */
+.aluno-row{background:var(--bg3);border:1px solid var(--border2);border-radius:12px;padding:.85rem 1rem;display:flex;align-items:center;gap:.8rem;margin-bottom:.48rem}
+.aav{width:36px;height:36px;border-radius:50%;background:var(--accent);color:#08080f;font-size:.82rem;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.aav.pnd{background:var(--orange)}
+.ainfo{flex:1;min-width:0}
+.aname{font-weight:600;font-size:.85rem}
+.ameta{font-size:.7rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.adate{font-size:.63rem;color:var(--muted2);margin-top:.07rem}
+.abadge{font-size:.6rem;font-weight:700;padding:.12rem .52rem;border-radius:100px;flex-shrink:0}
+.bok{background:rgba(0,229,160,.1);color:var(--green)}
+.bpnd{background:rgba(255,140,0,.12);color:var(--orange)}
+.aact{display:flex;gap:.28rem;flex-shrink:0;flex-wrap:wrap}
+.pnd-badge{display:inline-flex;align-items:center;gap:.3rem;background:rgba(255,140,0,.1);border:1px solid rgba(255,140,0,.25);color:var(--orange);font-size:.7rem;font-weight:600;padding:.2rem .72rem;border-radius:100px;margin-bottom:.9rem}
+
+/* VINCULAR PLANO */
+.plan-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:.85rem;flex-wrap:wrap;gap:.5rem}
+.plan-title{font-family:'Bebas Neue',sans-serif;font-size:1rem;letter-spacing:.06em}
+.day-plan-block{background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:.75rem .9rem;margin-bottom:.55rem}
+.dpb-hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:.55rem}
+.dpb-name{font-size:.82rem;font-weight:600}
+.ex-check-list{display:flex;flex-direction:column;gap:.35rem}
+.ex-check{display:flex;align-items:center;gap:.6rem;padding:.38rem .5rem;border-radius:7px;cursor:pointer;transition:background .2s}
+.ex-check:hover{background:var(--bg4)}
+.ex-check input[type=checkbox]{width:15px;height:15px;accent-color:var(--accent);cursor:pointer;flex-shrink:0}
+.ex-check-label{font-size:.8rem;flex:1}
 
 /* MODAL */
-.modal-ov{
-  position:fixed;inset:0;background:rgba(0,0,0,.85);
-  z-index:1000;display:none;align-items:center;
-  justify-content:center;padding:1rem;
-}
-.modal-ov.open{display:flex}
-.modal{
-  background:var(--bg2);border:1px solid var(--border2);
-  border-radius:18px;padding:1.75rem;max-width:560px;width:100%;
-  max-height:90vh;overflow-y:auto;
-}
-.modal-hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.5rem}
-.modal-hd h3{font-family:'Bebas Neue',sans-serif;font-size:1.3rem;letter-spacing:.05em}
-.close-x{
-  width:30px;height:30px;border-radius:7px;background:var(--bg4);
-  border:1px solid var(--border2);color:var(--muted);cursor:pointer;
-  font-size:.9rem;display:flex;align-items:center;justify-content:center;
-}
-.close-x:hover{color:var(--text)}
-
-/* PIN */
-.pin-ov{
-  position:fixed;inset:0;background:rgba(0,0,0,.95);
-  z-index:2000;display:none;align-items:center;
-  justify-content:center;flex-direction:column;
-}
-.pin-ov.open{display:flex}
-.pin-box{
-  background:var(--bg2);border:1px solid var(--border2);
-  border-radius:20px;padding:2.5rem;text-align:center;
-  max-width:340px;width:90%;
-}
-.pin-icon{font-size:2.5rem;margin-bottom:1rem}
-.pin-box h3{font-family:'Bebas Neue',sans-serif;font-size:1.6rem;letter-spacing:.06em;margin-bottom:.4rem}
-.pin-box p{color:var(--muted);font-size:.85rem;margin-bottom:1.5rem}
-#pinInput{
-  text-align:center;font-size:1.8rem;font-weight:700;
-  letter-spacing:.4em;width:100%;margin-bottom:.9rem;
-}
-.pin-err{color:var(--red);font-size:.8rem;margin-top:.6rem;display:none}
+.mov{position:fixed;inset:0;background:rgba(0,0,0,.88);z-index:1000;display:none;align-items:center;justify-content:center;padding:1rem}
+.mov.open{display:flex}
+.modal{background:var(--bg2);border:1px solid var(--border2);border-radius:18px;padding:1.65rem;max-width:540px;width:100%;max-height:90vh;overflow-y:auto}
+.mhd{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.3rem}
+.mhd h3{font-family:'Bebas Neue',sans-serif;font-size:1.2rem;letter-spacing:.05em}
+.cx{width:29px;height:29px;border-radius:7px;background:var(--bg4);border:1px solid var(--border2);color:var(--muted);cursor:pointer;font-size:.86rem;display:flex;align-items:center;justify-content:center}
+.cx:hover{color:var(--text)}
 
 /* TOAST */
-.toast{
-  position:fixed;bottom:1.75rem;right:1.75rem;
-  background:var(--bg3);border:1px solid var(--border2);
-  border-radius:12px;padding:.85rem 1.25rem;z-index:9999;
-  font-size:.85rem;display:flex;align-items:center;gap:.65rem;
-  transform:translateY(80px);opacity:0;transition:all .3s;
-  max-width:300px;box-shadow:0 20px 40px rgba(0,0,0,.6);
-}
+.toast{position:fixed;bottom:1.6rem;right:1.6rem;background:var(--bg3);border:1px solid var(--border2);border-radius:12px;padding:.78rem 1.1rem;z-index:9999;font-size:.8rem;display:flex;align-items:center;gap:.5rem;transform:translateY(80px);opacity:0;transition:all .3s;max-width:280px;box-shadow:0 18px 38px rgba(0,0,0,.6)}
 .toast.show{transform:none;opacity:1}
-.toast.ok{border-color:rgba(0,229,160,.3)}
+.toast.ok{border-color:rgba(0,229,160,.28)}
 .toast.err{border-color:rgba(255,59,92,.3)}
+.toast.warn{border-color:rgba(232,255,0,.28)}
 
-/* ADD BLOCK FORM */
-.add-block-row{
-  display:flex;gap:.5rem;align-items:flex-end;
-  margin-bottom:.85rem;
-}
-.add-block-row input{flex:1}
-.add-block-row select{width:140px;flex-shrink:0}
-
-/* SEARCH HINT */
-.search-hint{
-  font-size:.72rem;color:var(--muted);
-  background:var(--bg4);border:1px solid var(--border);
-  border-radius:6px;padding:.4rem .75rem;margin-top:.3rem;
-  display:none;
-}
-
-@media(max-width:640px){
+@media(max-width:600px){
   header{padding:0 1rem}
-  .day-hero{padding:1.75rem 1rem 1rem}
-  .day-nav{padding:0 1rem 1.25rem}
-  .blocks-wrap{padding:0 1rem 3rem}
-  .player-wrap,.admin-wrap{padding:1rem}
+  .day-hero,.dnav,.bwrap,.plwrap,.adwrap{padding-left:1rem;padding-right:1rem}
+  .auth-card,.pend-card{padding:1.6rem}
 }
 </style>
 </head>
 <body>
 
+<!-- YouTube IFrame API — carregada de forma assíncrona -->
+<script>
+// Injeta a API do YouTube dinamicamente para garantir carregamento
+(function(){
+  var tag = document.createElement('script');
+  tag.src = "https://www.youtube.com/iframe_api";
+  tag.async = true;
+  var first = document.getElementsByTagName('script')[0];
+  first.parentNode.insertBefore(tag, first);
+})();
+</script>
+
+<!-- LOADING -->
+<div class="ls" id="ls">
+  <div class="ls-logo">Fit<span>Flow</span></div>
+  <div class="spin"></div>
+</div>
+
 <!-- HEADER -->
-<header>
+<header id="hdr" style="display:none">
   <div class="logo">Fit<span>Flow</span><sub>PRO</sub></div>
-  <div class="header-actions">
-    <button class="hbtn" onclick="goHome()">🏠 Início</button>
-    <button class="hbtn admin-btn" onclick="openAdmin()">⚙ Admin</button>
-  </div>
+  <div class="hdr-r" id="hdrR"></div>
 </header>
 
-<!-- PIN OVERLAY -->
-<div class="pin-ov" id="pinOv">
-  <div class="pin-box">
-    <div class="pin-icon">🔐</div>
-    <h3>Área Admin</h3>
-    <p>Digite o PIN para acessar o painel</p>
-    <input type="password" id="pinInput" placeholder="••••" maxlength="4"
-      onkeydown="if(event.key==='Enter')checkPin()">
-    <button class="btn btn-accent" style="width:100%" onclick="checkPin()">Entrar</button>
-    <button class="btn btn-ghost" style="width:100%;margin-top:.5rem" onclick="closePinOv()">Cancelar</button>
-    <div class="pin-err" id="pinErr">PIN incorreto. Tente novamente.</div>
-  </div>
-</div>
+<!-- TOAST -->
+<div class="toast" id="toast"><span id="tMsg"></span></div>
 
 <!-- EDIT EXERCISE MODAL -->
-<div class="modal-ov" id="editModal">
+<div class="mov" id="editMov">
   <div class="modal">
-    <div class="modal-hd">
-      <h3>✏ Editar Exercício</h3>
-      <button class="close-x" onclick="closeEditModal()">✕</button>
-    </div>
+    <div class="mhd"><h3>✏ Editar Exercício</h3><button class="cx" onclick="closeEdit()">✕</button></div>
     <div class="fgrid">
-      <div class="fg full">
-        <label>Nome do Exercício *</label>
-        <input type="text" id="eeName" placeholder="Ex: Supino Reto com Barra">
-      </div>
-      <div class="fg">
-        <label>Séries</label>
-        <input type="text" id="eeSeries" placeholder="Ex: 4">
-      </div>
-      <div class="fg">
-        <label>Repetições</label>
-        <input type="text" id="eeReps" placeholder="Ex: 10-12">
-      </div>
-      <div class="fg">
-        <label>Descanso</label>
-        <input type="text" id="eeRest" placeholder="Ex: 60s">
-      </div>
-      <div class="fg">
-        <label>Emoji</label>
-        <input type="text" id="eeEmoji" placeholder="Ex: 💪">
-      </div>
-      <div class="fg full">
-        <label>Link YouTube (opcional — se vazio, busca automático)</label>
-        <input type="url" id="eeUrl" placeholder="https://youtube.com/watch?v=...">
-      </div>
-      <div class="fg full">
-        <label>Observações / Dicas</label>
-        <textarea id="eeObs" placeholder="Dicas de execução, variações..."></textarea>
-      </div>
+      <div class="fg full"><label>Nome *</label><input type="text" id="eNm"></div>
+      <div class="fg"><label>Séries</label><input type="text" id="eSr"></div>
+      <div class="fg"><label>Repetições</label><input type="text" id="eRp"></div>
+      <div class="fg"><label>Descanso</label><input type="text" id="eRt"></div>
+      <div class="fg"><label>Emoji</label><input type="text" id="eEm"></div>
+      <div class="fg full"><label>Link YouTube (opcional)</label><input type="url" id="eUrl" placeholder="https://youtube.com/watch?v=..."></div>
+      <div class="fg full"><label>Observações / Dicas</label><textarea id="eObs"></textarea></div>
     </div>
     <div class="ffoot">
-      <button class="btn btn-ghost" onclick="closeEditModal()">Cancelar</button>
-      <button class="btn btn-accent" onclick="saveEditEx()">💾 Salvar</button>
+      <button class="btn btn-g btn-sm" onclick="closeEdit()">Cancelar</button>
+      <button class="btn btn-a btn-sm" onclick="saveEdit()">💾 Salvar</button>
     </div>
   </div>
 </div>
 
-<!-- TOAST -->
-<div class="toast" id="toast"><span id="toastMsg"></span></div>
-
-<!-- ======= HOME VIEW ======= -->
-<div class="view active" id="view-home">
-  <div class="day-hero">
-    <div class="day-label" id="heroLabel">📅 Hoje</div>
-    <h1 id="heroTitle">Carregando...</h1>
-    <p class="day-subtitle" id="heroSub"></p>
+<!-- ADD ALUNO MODAL (admin cadastra manualmente) -->
+<div class="mov" id="addAlunoMov">
+  <div class="modal">
+    <div class="mhd"><h3>➕ Cadastrar Aluno</h3><button class="cx" onclick="closeAddAluno()">✕</button></div>
+    <div class="fgrid">
+      <div class="fg full"><label>Nome completo *</label><input type="text" id="aNm" placeholder="João Silva"></div>
+      <div class="fg"><label>Usuário * (para login)</label><input type="text" id="aUser" placeholder="joaosilva"></div>
+      <div class="fg"><label>Senha *</label><input type="password" id="aPass" placeholder="mínimo 4 caracteres"></div>
+      <div class="fg"><label>Email (opcional)</label><input type="email" id="aEmail" placeholder="joao@email.com"></div>
+      <div class="fg"><label>Telefone (opcional)</label><input type="text" id="aTel" placeholder="(11) 99999-9999"></div>
+      <div class="fg full"><label>Observações</label><input type="text" id="aObs" placeholder="Ex: plano mensal, turma A..."></div>
+    </div>
+    <div class="aerr" id="addAlunoErr"></div>
+    <div class="ffoot">
+      <button class="btn btn-g btn-sm" onclick="closeAddAluno()">Cancelar</button>
+      <button class="btn btn-a btn-sm" onclick="submitAddAluno()">✅ Cadastrar</button>
+    </div>
   </div>
-
-  <div class="day-nav" id="dayNav"></div>
-
-  <div class="blocks-wrap" id="mainContent"></div>
 </div>
 
-<!-- ======= PLAYER VIEW ======= -->
+<!-- VINCULAR PLANO MODAL -->
+<div class="mov" id="planMov" style="z-index:1100">
+  <div class="modal" style="max-width:680px">
+    <div class="mhd"><h3 id="planModalTitle">📋 Plano do Aluno</h3><button class="cx" onclick="closePlanModal()">✕</button></div>
+    <p style="color:var(--muted);font-size:.82rem;margin-bottom:1.2rem">Selecione os exercícios que este aluno deve realizar em cada dia.</p>
+    <div id="planContent"></div>
+    <div class="ffoot">
+      <button class="btn btn-g btn-sm" onclick="closePlanModal()">Cancelar</button>
+      <button class="btn btn-a btn-sm" onclick="savePlan()">💾 Salvar Plano</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ AUTH ═══ -->
+<div class="view" id="view-auth">
+  <div class="auth-pg">
+    <div class="auth-card">
+      <div class="auth-logo">Fit<span>Flow</span></div>
+      <div class="auth-sub">Sua academia na palma da mão 💪</div>
+      <div class="atabs">
+        <button class="atab on" id="tLogin" onclick="swTab('login')">Entrar</button>
+        <button class="atab" id="tReg" onclick="swTab('reg')">Cadastrar</button>
+      </div>
+      <!-- LOGIN -->
+      <div id="formLogin">
+        <div class="fg"><label>Usuário ou Email</label><input type="text" id="lLogin" placeholder="usuário ou email" onkeydown="if(event.key==='Enter')doLogin()"></div>
+        <div class="fg"><label>Senha</label><input type="password" id="lPass" placeholder="••••••••" onkeydown="if(event.key==='Enter')doLogin()"></div>
+        <button class="btn btn-a" onclick="doLogin()" id="btnLogin">Entrar →</button>
+        <div class="aerr" id="lErr"></div>
+      </div>
+      <!-- REGISTER (auto-cadastro do aluno) -->
+      <div id="formReg" style="display:none">
+        <div class="fg"><label>Nome completo *</label><input type="text" id="rNm" placeholder="João Silva"></div>
+        <div class="fg"><label>Usuário * (para login)</label><input type="text" id="rUser" placeholder="joaosilva (sem espaços)"></div>
+        <div class="fg"><label>Senha *</label><input type="password" id="rPs" placeholder="mínimo 4 caracteres"></div>
+        <div class="fg"><label>Email (opcional)</label><input type="email" id="rEm" placeholder="seu@email.com"></div>
+        <div class="fg"><label>Telefone (opcional)</label><input type="text" id="rTel" placeholder="(11) 99999-9999"></div>
+        <button class="btn btn-a" onclick="doRegister()">Cadastrar →</button>
+        <div class="aerr" id="rErr"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ PENDING ═══ -->
+<div class="view" id="view-pending">
+  <div class="auth-pg">
+    <div class="pend-card">
+      <div class="pend-icon">⏳</div>
+      <h2>Aguardando Aprovação</h2>
+      <p>Seu cadastro foi enviado!<br><br>
+        O administrador precisa <strong>aprovar seu acesso</strong>.<br><br>
+        Assim que aprovado, faça login com seu usuário e senha.</p>
+      <button class="btn btn-g" style="width:100%;margin-top:1.5rem" onclick="showView('auth')">← Voltar ao login</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ HOME ═══ -->
+<div class="view" id="view-home">
+  <div class="day-hero">
+    <div class="dlabel" id="dLabel">📅 Hoje</div>
+    <h1 id="dTitle">Carregando...</h1>
+    <p class="dsub" id="dSub"></p>
+  </div>
+  <div class="dnav" id="dNav"></div>
+  <div class="bwrap" id="bContent"></div>
+</div>
+
+<!-- ═══ PLAYER ═══ -->
 <div class="view" id="view-player">
-  <div class="player-wrap">
-    <button class="back-btn" id="playerBackBtn">← Voltar</button>
-    <div class="player-layout">
+  <div class="plwrap">
+    <button class="bbtn" id="backBtn">← Voltar</button>
+    <div class="pllayout">
       <div>
-        <div class="yt-frame" id="ytFrame"></div>
-        <div class="player-meta">
-          <div class="p-category" id="pCat"></div>
-          <h2 class="p-name" id="pName"></h2>
-          <div class="p-chips" id="pChips"></div>
-          <p class="p-obs" id="pObs"></p>
+        <!-- Container ratio 16:9 para o player -->
+        <div class="yt-container" id="ytContainer">
+          <div id="ytPlayerInner"></div>
+        </div>
+        <div class="pmeta">
+          <div class="pcat" id="pCat"></div>
+          <h2 class="pnm" id="pNm"></h2>
+          <div class="pchips" id="pChips"></div>
+          <p class="pobs" id="pObs"></p>
         </div>
       </div>
       <div>
-        <div class="side-card">
-          <div class="side-title">📋 Outros exercícios hoje</div>
+        <div class="scard">
+          <div class="stitle">📋 Outros exercícios hoje</div>
           <div id="relList"></div>
         </div>
       </div>
@@ -610,497 +424,1030 @@ textarea{resize:vertical;min-height:68px}
   </div>
 </div>
 
-<!-- ======= ADMIN VIEW ======= -->
+<!-- ═══ ADMIN ═══ -->
 <div class="view" id="view-admin">
-  <div class="admin-wrap">
-    <button class="back-btn" onclick="goHome()">← Voltar ao início</button>
-    <div class="admin-top-bar">
-      <div>
-        <h2>Painel Admin</h2>
-        <p>Gerencie os treinos de cada dia da semana</p>
+  <div class="adwrap">
+    <button class="bbtn" onclick="goHome()">← Início</button>
+    <div class="adtop">
+      <div><h2>⚙ Painel Admin</h2><p>Gerencie treinos e alunos. Dados no Google Sheets.</p></div>
+      <div style="display:flex;gap:.42rem;flex-wrap:wrap">
+        <button class="btn btn-g btn-sm" onclick="syncAll()">🔄 Sincronizar</button>
+        <button class="btn btn-r btn-sm" onclick="resetWorkouts()">🗑 Resetar treinos</button>
       </div>
-      <button class="btn btn-red btn-sm" onclick="resetAll()" style="flex-shrink:0">🗑 Resetar tudo</button>
     </div>
-
-    <div class="tab-bar" id="adminTabs"></div>
-    <div id="adminTabContents"></div>
+    <div class="tabbar" id="adTabs"></div>
+    <div id="adContent"></div>
   </div>
 </div>
 
 <script>
-// ============ DATA ============
-const DAYS = ['Domingo','Segunda','Terça','Quarta','Quinta','Sexta','Sábado'];
-const DAYS_SHORT = ['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
-const PIN = "1234";
-const KEY = "fitflow_pro_v3";
+// ══════════════════════════════════════════
+//  CONFIG (invisível ao aluno)
+// ══════════════════════════════════════════
+const GS           = "https://script.google.com/macros/s/AKfycbzuPAfhii8cj8DJRpiF6z-qu9NNgVB51icUUYKF-LeqgdGsJFodcakOWNrOT8l5gSJnCQ/exec";
+const ADMIN_EMAIL  = "processosrjes@gmail.com";
+const ADMIN_PASS   = "Sjm@051019";
+const DAYS         = ['Domingo','Segunda','Terça','Quarta','Quinta','Sexta','Sábado'];
+const DSHORT       = ['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
+const LK           = "ff_v7_data";
+const SK           = "ff_v7_sess";
 
-let data = null;
-let currentViewDay = new Date().getDay();
-let playerBackDay = null;
-let editingExRef = null; // {dayIdx, blockIdx, exIdx}
+// ══════════════════════════════════════════
+//  STATE
+// ══════════════════════════════════════════
+let app      = null;   // workout data {days}
+let sess     = null;   // sessão {name, login, isAdmin, plan?}
+let vDay     = new Date().getDay();
+let adTab    = 1;
+let editRef  = null;
+let planRef  = null;   // {alunoLogin, alunoName} ao editar plano
+let ytPlayer = null;   // instância YouTube IFrame API
 
-function defaultData() {
-  return {
-    days: DAYS.map((name, i) => ({
-      name,
-      isRest: i === 0 || i === 6,
-      blocks: i === 1 ? [
-        { name: 'Pernas & Glúteos', icon: '🦵', exercises: [
-          { id: uid(), name: 'Agachamento Livre', series: '4', reps: '10-12', rest: '90s', emoji: '🏋️', obs: 'Desça até 90°, joelhos alinhados com os pés.', url: '', ytId: '' },
-          { id: uid(), name: 'Leg Press 45°', series: '3', reps: '12-15', rest: '60s', emoji: '💪', obs: '', url: '', ytId: '' },
-          { id: uid(), name: 'Stiff', series: '3', reps: '12', rest: '60s', emoji: '🔥', obs: 'Mantenha as costas retas durante todo o movimento.', url: '', ytId: '' },
-          { id: uid(), name: 'Glúteo no Cabo', series: '4', reps: '15', rest: '45s', emoji: '⚡', obs: '', url: '', ytId: '' },
-        ]},
-        { name: 'Cardio', icon: '🔥', exercises: [
-          { id: uid(), name: 'HIIT na Esteira', series: '1', reps: '20 min', rest: '—', emoji: '🏃', obs: '30s sprint / 60s caminhada. Repita por 20 minutos.', url: '', ytId: '' },
-        ]}
-      ] : i === 2 ? [
-        { name: 'Peito & Tríceps', icon: '💪', exercises: [
-          { id: uid(), name: 'Supino Reto com Barra', series: '4', reps: '8-10', rest: '90s', emoji: '🏋️', obs: '', url: '', ytId: '' },
-          { id: uid(), name: 'Crucifixo Inclinado', series: '3', reps: '12', rest: '60s', emoji: '💪', obs: '', url: '', ytId: '' },
-          { id: uid(), name: 'Tríceps Pulley', series: '3', reps: '12-15', rest: '60s', emoji: '⚡', obs: '', url: '', ytId: '' },
-        ]}
-      ] : i === 3 ? [
-        { name: 'Costas & Bíceps', icon: '🏋️', exercises: [
-          { id: uid(), name: 'Puxada Frontal', series: '4', reps: '10-12', rest: '75s', emoji: '💪', obs: '', url: '', ytId: '' },
-          { id: uid(), name: 'Remada Curvada', series: '3', reps: '10', rest: '75s', emoji: '🔥', obs: '', url: '', ytId: '' },
-          { id: uid(), name: 'Rosca Direta', series: '3', reps: '12', rest: '60s', emoji: '⚡', obs: '', url: '', ytId: '' },
-        ]}
-      ] : i === 4 ? [
-        { name: 'Ombros & Core', icon: '🧠', exercises: [
-          { id: uid(), name: 'Desenvolvimento com Halteres', series: '4', reps: '10-12', rest: '75s', emoji: '🏋️', obs: '', url: '', ytId: '' },
-          { id: uid(), name: 'Elevação Lateral', series: '3', reps: '15', rest: '60s', emoji: '💪', obs: '', url: '', ytId: '' },
-          { id: uid(), name: 'Prancha', series: '3', reps: '40s', rest: '30s', emoji: '🔥', obs: 'Mantenha o corpo rígido e respire normalmente.', url: '', ytId: '' },
-        ]}
-      ] : i === 5 ? [
-        { name: 'Cardio & Flexibilidade', icon: '🧘', exercises: [
-          { id: uid(), name: 'Corrida Moderada', series: '1', reps: '30 min', rest: '—', emoji: '🏃', obs: '', url: '', ytId: '' },
-          { id: uid(), name: 'Yoga Flow', series: '1', reps: '15 min', rest: '—', emoji: '🧘', obs: '', url: '', ytId: '' },
-        ]}
-      ] : []
-    }))
-  };
+// ══════════════════════════════════════════
+//  YOUTUBE PLAYER — estratégia robusta
+// ══════════════════════════════════════════
+
+// Flag setada pela API do YouTube quando ela carrega
+window._ytReady = false;
+window._ytQueue = null; // videoId aguardando a API carregar
+
+// Callback global exigido pela IFrame API
+window.onYouTubeIframeAPIReady = function(){
+  window._ytReady = true;
+  if(window._ytQueue){ _buildYTPlayer(window._ytQueue); window._ytQueue = null; }
+};
+
+function _buildYTPlayer(videoId){
+  // Garante que o elemento div#ytPlayerInner existe
+  const container = document.getElementById('ytContainer');
+  container.innerHTML = '<div id="ytPlayerInner"></div>';
+  try {
+    ytPlayer = new YT.Player('ytPlayerInner', {
+      videoId: videoId,
+      host: 'https://www.youtube-nocookie.com',
+      playerVars: {
+        autoplay: 1,
+        rel: 0,
+        modestbranding: 1,
+        playsinline: 1,
+        enablejsapi: 1,
+        iv_load_policy: 3,
+        fs: 1
+      },
+      events: {
+        onReady: function(e){ try{ e.target.playVideo(); }catch(err){} },
+        onError: function(e){
+          // Se o player der erro (ex: vídeo restrito), mostra fallback
+          _showPlayerFallback(videoId, container);
+        }
+      }
+    });
+  } catch(err){
+    _showPlayerFallback(videoId, container);
+  }
 }
 
-function uid(){ return Math.random().toString(36).slice(2,9) }
-function load(){ const s=localStorage.getItem(KEY); data=s?JSON.parse(s):defaultData() }
-function save(){ localStorage.setItem(KEY,JSON.stringify(data)) }
+function _showIframeFallback(videoId, container){
+  // iframe nocookie — funciona na maioria dos casos quando hospedado com HTTPS
+  container.innerHTML = `
+    <iframe
+      src="https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&rel=0&modestbranding=1&playsinline=1&iv_load_policy=3"
+      title="YouTube video player"
+      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+      allowfullscreen
+      referrerpolicy="no-referrer-when-downgrade"
+      style="position:absolute;top:0;left:0;width:100%;height:100%;border:none"
+    ></iframe>`;
+}
 
-// ============ YOUTUBE SEARCH ============
-function ytSearchUrl(name){
-  const q=encodeURIComponent(name+' exercício como fazer');
-  return `https://www.youtube.com/results?search_query=${q}`;
+function _showPlayerFallback(videoId, container){
+  // Último recurso: thumbnail clicável abre em nova aba
+  const thumb = `https://img.youtube.com/vi/${videoId}/maxresdefault.jpg`;
+  const url   = `https://www.youtube.com/watch?v=${videoId}`;
+  container.innerHTML = `
+    <div onclick="window.open('${url}','_blank')" style="
+      position:absolute;inset:0;cursor:pointer;
+      background:#000;display:flex;align-items:center;justify-content:center;
+      flex-direction:column;gap:1rem;
+    ">
+      <img src="${thumb}" onerror="this.style.display='none'"
+        style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.7">
+      <div style="position:relative;z-index:1;text-align:center">
+        <div style="width:68px;height:68px;border-radius:50%;background:#f00;
+          display:flex;align-items:center;justify-content:center;
+          font-size:1.7rem;margin:0 auto .75rem;
+          box-shadow:0 0 0 10px rgba(255,0,0,.2)">▶</div>
+        <div style="color:#fff;font-size:.85rem;font-weight:600;background:rgba(0,0,0,.6);
+          padding:.4rem 1rem;border-radius:8px">Toque para assistir no YouTube</div>
+      </div>
+    </div>`;
 }
-function ytEmbedFromSearch(name){
-  // Returns YouTube search embed (no API key needed)
-  const q=encodeURIComponent(name+' exercício execução');
-  return `https://www.youtube.com/embed?listType=search&list=${q}&autoplay=1`;
-}
-function getYtId(url){
-  if(!url)return null;
-  const m=url.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/)([a-zA-Z0-9_-]{11})/);
-  return m?m[1]:null;
-}
-function ytThumb(id){ return id?`https://img.youtube.com/vi/${id}/mqdefault.jpg`:null }
 
-// ============ VIEW SWITCHING ============
-function showView(name){
-  document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
-  document.getElementById('view-'+name).classList.add('active');
-  window.scrollTo({top:0,behavior:'smooth'});
+function loadYT(videoId){
+  const container = document.getElementById('ytContainer');
+  container.innerHTML = '<div id="ytPlayerInner"></div>';
+
+  // Destruir player anterior
+  if(ytPlayer){ try{ ytPlayer.destroy(); }catch(e){} ytPlayer=null; }
+
+  if(!videoId){
+    container.innerHTML = `
+      <div style="position:absolute;inset:0;display:flex;flex-direction:column;
+        align-items:center;justify-content:center;gap:.75rem;
+        background:var(--bg3);text-align:center;padding:2rem">
+        <div style="font-size:2.5rem">📋</div>
+        <p style="font-weight:700;font-size:.9rem;margin-bottom:.2rem">Sem vídeo cadastrado</p>
+        <p style="color:var(--muted);font-size:.78rem;max-width:260px;line-height:1.6">
+          Adicione um link do YouTube no painel admin para este exercício.</p>
+      </div>`;
+    return;
+  }
+
+  if(window._ytReady){
+    // API já carregou → usa o player oficial
+    _buildYTPlayer(videoId);
+  } else {
+    // API ainda não carregou → usa iframe direto agora, e quando a API carregar já foi
+    _showIframeFallback(videoId, container);
+    window._ytQueue = videoId; // caso a API carregue depois, atualiza
+  }
 }
-function goHome(){
+
+// ══════════════════════════════════════════
+//  UTILS
+// ══════════════════════════════════════════
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2,5);
+
+function ytId(url){
+  if(!url) return null;
+  const m = url.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/)([a-zA-Z0-9_-]{11})/);
+  return m ? m[1] : null;
+}
+const ytThumb = id => `https://img.youtube.com/vi/${id}/mqdefault.jpg`;
+
+function showView(n){
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+  const el = document.getElementById('view-' + n);
+  if(el) el.classList.add('active');
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+function toast(msg, type='ok'){
+  const t = document.getElementById('toast');
+  document.getElementById('tMsg').textContent = msg;
+  t.className = `toast ${type} show`;
+  clearTimeout(t._t);
+  t._t = setTimeout(() => t.classList.remove('show'), 3500);
+}
+
+function setLoading(btnId, loading, label=''){
+  const b = document.getElementById(btnId);
+  if(!b) return;
+  b.disabled = loading;
+  b.style.opacity = loading ? '.6' : '1';
+  if(label) b.textContent = label;
+}
+
+function sanitizeLogin(s){ return s.toLowerCase().trim().replace(/\s+/g,''); }
+
+// ══════════════════════════════════════════
+//  GOOGLE SHEETS
+// ══════════════════════════════════════════
+async function gsPost(payload){
+  const r = await fetch(GS, {
+    method: 'POST',
+    headers: {'Content-Type':'text/plain'},
+    body: JSON.stringify(payload)
+  });
+  return r.json();
+}
+async function gsGet(action, extra=''){
+  const r = await fetch(`${GS}?action=${action}&_=${Date.now()}${extra}`);
+  return r.json();
+}
+
+// ══════════════════════════════════════════
+//  DATA (treinos)
+// ══════════════════════════════════════════
+function defaultData(){
+  return { days: DAYS.map((name,i) => ({name, isRest:i===0||i===6, blocks:[]})) };
+}
+function loadLocal(){ const s=localStorage.getItem(LK); app=s?JSON.parse(s):defaultData(); }
+function saveLocal(){ localStorage.setItem(LK, JSON.stringify(app)); }
+
+async function saveWorkouts(){
+  saveLocal();
+  try { await gsPost({action:'saveWorkouts', data:app}); }
+  catch(e){ toast('⚠️ Salvo local (Sheets offline)','warn'); }
+}
+
+async function loadWorkouts(){
+  loadLocal();
+  try {
+    const res = await gsGet('getWorkouts');
+    if(res.ok && res.data && res.data.days && res.data.days.length===7){
+      app = res.data; saveLocal();
+    }
+  } catch(e){}
+}
+
+// ══════════════════════════════════════════
+//  AUTH
+// ══════════════════════════════════════════
+function swTab(t){
+  document.getElementById('tLogin').classList.toggle('on', t==='login');
+  document.getElementById('tReg').classList.toggle('on', t==='reg');
+  document.getElementById('formLogin').style.display = t==='login' ? 'block' : 'none';
+  document.getElementById('formReg').style.display   = t==='reg'   ? 'block' : 'none';
+  document.getElementById('lErr').style.display = 'none';
+  document.getElementById('rErr').style.display = 'none';
+}
+
+async function doLogin(){
+  const loginVal = document.getElementById('lLogin').value.trim();
+  const pass     = document.getElementById('lPass').value;
+  const err      = document.getElementById('lErr');
+  err.style.display = 'none';
+
+  // ADMIN
+  if((loginVal.toLowerCase()===ADMIN_EMAIL.toLowerCase() || loginVal.toLowerCase()==='admin') && pass===ADMIN_PASS){
+    startSess({name:'Admin', login:'admin', email:ADMIN_EMAIL, isAdmin:true});
+    return;
+  }
+
+  if(!loginVal){ err.textContent='Informe usuário ou email.'; err.style.display='block'; return; }
+  if(!pass)    { err.textContent='Informe a senha.';          err.style.display='block'; return; }
+
+  setLoading('btnLogin', true, '⏳ Verificando...');
+  try {
+    const res = await gsPost({action:'loginAluno', data:{login:sanitizeLogin(loginVal), password:pass}});
+    if(res.ok){
+      if(res.status === 'pendente'){
+        showView('pending');
+      } else {
+        startSess({name:res.user.name, login:res.user.login, email:res.user.email||'', isAdmin:false, plan:res.user.plan||null});
+      }
+    } else {
+      err.textContent = res.msg || 'Usuário ou senha incorretos.';
+      err.style.display = 'block';
+    }
+  } catch(e){
+    err.textContent = 'Erro de conexão. Tente novamente.';
+    err.style.display = 'block';
+  } finally {
+    setLoading('btnLogin', false, 'Entrar →');
+  }
+}
+
+async function doRegister(){
+  const name  = document.getElementById('rNm').value.trim();
+  const login = sanitizeLogin(document.getElementById('rUser').value);
+  const pass  = document.getElementById('rPs').value;
+  const email = document.getElementById('rEm').value.trim();
+  const tel   = document.getElementById('rTel').value.trim();
+  const err   = document.getElementById('rErr');
+  err.style.display = 'none';
+
+  if(!name)       { err.textContent='Informe seu nome.';                    err.style.display='block'; return; }
+  if(!login)      { err.textContent='Informe um usuário.';                  err.style.display='block'; return; }
+  if(pass.length<4){ err.textContent='Senha: mínimo 4 caracteres.';         err.style.display='block'; return; }
+  if(/\s/.test(document.getElementById('rUser').value)){ err.textContent='Usuário não pode ter espaços.'; err.style.display='block'; return; }
+
+  try {
+    const res = await gsPost({action:'registerAluno', data:{name, login, password:pass, email, phone:tel}});
+    if(res.ok){
+      toast('✅ Cadastro enviado! Aguarde aprovação.','ok');
+      showView('pending');
+    } else {
+      err.textContent = res.msg || 'Erro no cadastro.';
+      err.style.display = 'block';
+    }
+  } catch(e){ err.textContent='Erro de conexão.'; err.style.display='block'; }
+}
+
+function startSess(user){
+  sess = user;
+  localStorage.setItem(SK, JSON.stringify(user));
+  renderHeader();
+  document.getElementById('hdr').style.display = 'flex';
+  goHome();
+}
+
+function logout(){
+  if(ytPlayer){ try{ ytPlayer.stopVideo(); ytPlayer.destroy(); }catch(e){} ytPlayer=null; }
+  window._ytQueue = null;
+  sess = null;
+  localStorage.removeItem(SK);
+  document.getElementById('hdr').style.display = 'none';
+  document.getElementById('hdrR').innerHTML = '';
+  showView('auth');
+}
+
+function renderHeader(){
+  const init = (sess.name||'?').split(' ').map(w=>w[0]).join('').slice(0,2).toUpperCase();
+  document.getElementById('hdrR').innerHTML = `
+    <div class="uchip"><div class="uav">${init}</div>${sess.name.split(' ')[0]}</div>
+    ${sess.isAdmin ? `<button class="hbtn ac" onclick="showAdminView()">⚙ Admin</button>` : ''}
+    <button class="hbtn" onclick="logout()">Sair</button>
+  `;
+}
+
+// ══════════════════════════════════════════
+//  HOME
+// ══════════════════════════════════════════
+async function goHome(){
+  toast('🔄 Carregando...','warn');
+  await loadWorkouts();
   renderHome();
   showView('home');
+  toast('✅ Pronto!','ok');
 }
 
-// ============ HOME ============
-function renderHome(){
-  renderDayNav();
-  renderDayContent(currentViewDay);
+function renderHome(){ renderDNav(); renderDContent(vDay); }
+
+function renderDNav(){
+  const today = new Date().getDay();
+  document.getElementById('dNav').innerHTML = DAYS.map((d,i) => `
+    <span class="dpill${i===vDay?' today':''}" onclick="switchDay(${i})">
+      ${i===today?'📍 ':''}${DSHORT[i]}${i===today?' (Hoje)':''}
+    </span>`).join('');
 }
 
-function renderDayNav(){
-  const today=new Date().getDay();
-  const nav=document.getElementById('dayNav');
-  nav.innerHTML=DAYS.map((d,i)=>`
-    <span class="day-pill${i===currentViewDay?' today':''}" onclick="switchDay(${i})">
-      ${i===today?'📍 ':''}${DAYS_SHORT[i]}${i===today?' (Hoje)':''}
-    </span>
-  `).join('');
+function switchDay(i){ vDay=i; renderHome(); }
+
+// Retorna os exercícios que o aluno deve ver (respeitando plano personalizado)
+function getVisibleExercises(di, bi, block){
+  if(sess.isAdmin) return block.exercises; // admin vê tudo
+  const plan = sess.plan;
+  if(!plan) return block.exercises; // sem plano = vê tudo
+  const dayPlan = plan[di];
+  if(!dayPlan) return block.exercises;
+  const blockPlan = dayPlan[bi];
+  if(!blockPlan || !Array.isArray(blockPlan)) return block.exercises;
+  return block.exercises.filter(ex => blockPlan.includes(ex.id));
 }
 
-function switchDay(i){
-  currentViewDay=i;
-  renderHome();
-}
-
-function renderDayContent(di){
-  const today=new Date().getDay();
-  const day=data.days[di];
-  const hero=document.getElementById('heroTitle');
-  const sub=document.getElementById('heroSub');
-  const label=document.getElementById('heroLabel');
-  const content=document.getElementById('mainContent');
-
-  label.textContent=di===today?'📅 Treino de hoje':`📅 ${DAYS[di]}`;
+function renderDContent(di){
+  const today = new Date().getDay();
+  const day   = app.days[di];
+  document.getElementById('dLabel').textContent = di===today ? '📅 Treino de hoje' : `📅 ${DAYS[di]}`;
 
   if(day.isRest){
-    hero.innerHTML='Dia de <em>Descanso</em>';
-    sub.textContent='Recuperação é parte do treino. Descanse, hidrate-se e prepare-se para o próximo dia!';
-    content.innerHTML=`
-      <div class="rest-screen">
-        <div class="rest-icon">😴</div>
-        <h2>Dia de Descanso</h2>
-        <p>Seu corpo precisa se recuperar para crescer mais forte. Aproveite!</p>
-      </div>`;
+    document.getElementById('dTitle').innerHTML = 'Dia de <em>Descanso</em>';
+    document.getElementById('dSub').textContent = 'Recuperação é parte do treino. Hidrate-se!';
+    document.getElementById('bContent').innerHTML = `<div class="rst"><div class="ricon">😴</div><h2>Dia de Descanso</h2><p>Aproveite para recuperar e crescer mais forte.</p></div>`;
     return;
   }
 
-  const totalEx=day.blocks.reduce((s,b)=>s+b.exercises.length,0);
-  hero.innerHTML=day.blocks.map(b=>`<em>${b.name}</em>`).join(' + ')||'Treino do Dia';
-  sub.textContent=`${day.blocks.length} bloco${day.blocks.length!==1?'s':''} · ${totalEx} exercício${totalEx!==1?'s':''}`;
+  // Filtra blocos com exercícios visíveis
+  const visibleBlocks = day.blocks.map((b,bi) => ({
+    ...b, visExs: getVisibleExercises(di, bi, b), bi
+  })).filter(b => b.visExs.length > 0);
 
-  if(!day.blocks.length){
-    content.innerHTML=`
-      <div class="rest-screen">
-        <div class="rest-icon">📭</div>
-        <h2>Sem treinos cadastrados</h2>
-        <p>Acesse o painel admin para adicionar exercícios a este dia.</p>
-      </div>`;
+  const total = visibleBlocks.reduce((s,b) => s+b.visExs.length, 0);
+  document.getElementById('dTitle').innerHTML = visibleBlocks.length
+    ? visibleBlocks.map(b => `<em>${b.name}</em>`).join(' + ')
+    : 'Treino do Dia';
+  document.getElementById('dSub').textContent = `${visibleBlocks.length} bloco${visibleBlocks.length!==1?'s':''} · ${total} exercício${total!==1?'s':''}`;
+
+  if(!visibleBlocks.length){
+    document.getElementById('bContent').innerHTML = `<div class="rst"><div class="ricon">📭</div><h2>Sem treinos</h2><p>Nenhum exercício para este dia.</p></div>`;
     return;
   }
 
-  content.innerHTML=day.blocks.map((block,bi)=>`
-    <div class="block-section">
-      <div class="block-header">
-        <span class="block-icon">${block.icon||'💪'}</span>
-        <span class="block-title">${block.name}</span>
-        <span class="block-count">${block.exercises.length} exercício${block.exercises.length!==1?'s':''}</span>
+  document.getElementById('bContent').innerHTML = visibleBlocks.map(b => `
+    <div class="bsec">
+      <div class="bhdr">
+        <span class="bicon">${b.icon||'💪'}</span>
+        <span class="btitle">${b.name}</span>
+        <span class="bcnt">${b.visExs.length} ex.</span>
       </div>
-      <div class="exercises-grid">
-        ${block.exercises.map((ex,ei)=>renderExCard(ex,di,bi,ei)).join('')}
-      </div>
-    </div>
-  `).join('');
+      <div class="exgrid">${b.visExs.map((ex,ei) => buildCard(ex, di, b.bi, ei, b.visExs)).join('')}</div>
+    </div>`).join('');
 }
 
-function renderExCard(ex,di,bi,ei){
-  const thumb=ex.ytId?ytThumb(ex.ytId):null;
+function buildCard(ex, di, bi, ei, exArr){
+  const id = ytId(ex.url);
   return `
-  <div class="ex-card" onclick="openPlayer(${di},${bi},${ei})">
-    <div class="ex-thumb">
-      ${thumb
-        ? `<img src="${thumb}" onerror="this.parentNode.innerHTML='<div class=\\'ex-thumb-placeholder\\'>${ex.emoji||'💪'}</div>'">`
-        : `<div class="ex-thumb-placeholder">${ex.emoji||'💪'}</div>`
-      }
-      <div class="play-hover"><div class="play-circle">▶</div></div>
-      <div class="yt-badge">▶ YouTube</div>
+  <div class="exc" onclick="openPlayer(${di},${bi},'${ex.id}')">
+    <div class="exth">
+      ${id ? `<img src="${ytThumb(id)}" onerror="this.parentNode.innerHTML='<div class=\\'exph\\'>${ex.emoji||'💪'}</div>'">`
+           : `<div class="exph">${ex.emoji||'💪'}</div>`}
+      <div class="pov"><div class="pc">▶</div></div>
+      <div class="ytb">${id?'▶ YT':'📋'}</div>
     </div>
-    <div class="ex-body">
-      <div class="ex-name">${ex.name}</div>
-      <div class="ex-detail">
-        ${ex.series?`<span class="ex-chip chip-sets">📊 ${ex.series}x</span>`:''}
-        ${ex.reps?`<span class="ex-chip chip-reps">🔄 ${ex.reps}</span>`:''}
-        ${ex.rest&&ex.rest!=='—'?`<span class="ex-chip chip-rest">⏱ ${ex.rest}</span>`:''}
+    <div class="exbd">
+      <div class="exnm">${ex.name}</div>
+      <div class="chips">
+        ${ex.series ? `<span class="chip cs">📊 ${ex.series}x</span>` : ''}
+        ${ex.reps   ? `<span class="chip cr">🔄 ${ex.reps}</span>` : ''}
+        ${ex.rest && ex.rest!=='—' ? `<span class="chip ct">⏱ ${ex.rest}</span>` : ''}
       </div>
-      ${ex.obs?`<div class="ex-obs">${ex.obs}</div>`:''}
+      ${ex.obs ? `<div class="exobs">${ex.obs}</div>` : ''}
     </div>
   </div>`;
 }
 
-// ============ PLAYER ============
-function openPlayer(di,bi,ei){
-  playerBackDay=di;
-  const day=data.days[di];
-  const block=day.blocks[bi];
-  const ex=block.exercises[ei];
+// ══════════════════════════════════════════
+//  PLAYER (com YouTube IFrame API)
+// ══════════════════════════════════════════
+function openPlayer(di, bi, exId){
+  const block = app.days[di].blocks[bi];
+  const ex    = block.exercises.find(e => e.id === exId) || block.exercises[0];
+  if(!ex) return;
 
-  // set back button
-  document.getElementById('playerBackBtn').onclick=()=>{
-    document.getElementById('ytFrame').innerHTML='';
+  // Destruir player anterior
+  if(ytPlayer){ try{ ytPlayer.destroy(); }catch(e){} ytPlayer=null; }
+  window._ytQueue = null; // cancela qualquer queue pendente
+
+  document.getElementById('backBtn').onclick = () => {
+    if(ytPlayer){ try{ ytPlayer.stopVideo(); ytPlayer.destroy(); }catch(e){} ytPlayer=null; }
+    window._ytQueue = null;
     goHome();
   };
 
-  // render video
-  const frame=document.getElementById('ytFrame');
-  if(ex.url&&getYtId(ex.url)){
-    frame.innerHTML=`<iframe src="https://www.youtube.com/embed/${getYtId(ex.url)}?autoplay=1&rel=0" allowfullscreen allow="autoplay;encrypted-media"></iframe>`;
-  } else {
-    // YouTube search embed
-    const q=encodeURIComponent(ex.name+' exercício execução correto');
-    frame.innerHTML=`<iframe src="https://www.youtube.com/embed?listType=search&list=${q}&autoplay=1&rel=0" allowfullscreen allow="autoplay;encrypted-media"></iframe>`;
-  }
+  const id = ytId(ex.url);
+  loadYT(id);  // carrega vídeo inline via IFrame API
 
-  document.getElementById('pCat').textContent=`${block.icon||''} ${block.name}`;
-  document.getElementById('pName').textContent=ex.name;
-  document.getElementById('pChips').innerHTML=[
-    ex.series?`<span class="ex-chip chip-sets">📊 ${ex.series} séries</span>`:'',
-    ex.reps?`<span class="ex-chip chip-reps">🔄 ${ex.reps} reps</span>`:'',
-    ex.rest&&ex.rest!=='—'?`<span class="ex-chip chip-rest">⏱ ${ex.rest} descanso</span>`:'',
+  document.getElementById('pCat').textContent   = `${block.icon||''} ${block.name}`;
+  document.getElementById('pNm').textContent    = ex.name;
+  document.getElementById('pChips').innerHTML   = [
+    ex.series ? `<span class="chip cs">📊 ${ex.series} séries</span>` : '',
+    ex.reps   ? `<span class="chip cr">🔄 ${ex.reps} reps</span>`     : '',
+    ex.rest && ex.rest!=='—' ? `<span class="chip ct">⏱ ${ex.rest} descanso</span>` : '',
   ].filter(Boolean).join('');
-  document.getElementById('pObs').textContent=ex.obs||'';
+  document.getElementById('pObs').textContent   = ex.obs || '';
 
-  // related
-  const allEx=[];
-  day.blocks.forEach((b,bii)=>b.exercises.forEach((e,eii)=>{
-    if(bii!==bi||eii!==ei) allEx.push({ex:e,bi:bii,ei:eii,blockName:b.name,blockIcon:b.icon});
-  }));
+  // Outros exercícios (respeitando plano)
+  const others = [];
+  app.days[di].blocks.forEach((b, bii) => {
+    const visExs = getVisibleExercises(di, bii, b);
+    visExs.forEach(e => {
+      if(e.id !== exId) others.push({ex:e, bi:bii, bn:b.name, bico:b.icon||'💪'});
+    });
+  });
 
-  document.getElementById('relList').innerHTML=allEx.slice(0,8).map(r=>`
-    <div class="rel-item" onclick="openPlayer(${di},${r.bi},${r.ei})">
-      <div class="rel-thumb-sm">
-        ${r.ex.ytId?`<img src="${ytThumb(r.ex.ytId)}" onerror="this.parentNode.textContent='${r.ex.emoji||'💪'}'">`:r.ex.emoji||'💪'}
-      </div>
-      <div>
-        <div class="rel-block">${r.blockIcon||''} ${r.blockName}</div>
-        <div class="rel-name">${r.ex.name}</div>
-      </div>
-    </div>
-  `).join('')||'<p style="color:var(--muted);font-size:.82rem">Sem outros exercícios hoje.</p>';
+  document.getElementById('relList').innerHTML = others.slice(0,7).map(r => {
+    const rid = ytId(r.ex.url);
+    return `<div class="reli" onclick="openPlayer(${di},${r.bi},'${r.ex.id}')">
+      <div class="relth">${rid ? `<img src="${ytThumb(rid)}" onerror="this.parentNode.textContent='${r.ex.emoji||'💪'}'">` : r.ex.emoji||'💪'}</div>
+      <div><div class="relb">${r.bico} ${r.bn}</div><div class="reln">${r.ex.name}</div></div>
+    </div>`;
+  }).join('') || '<p style="color:var(--muted);font-size:.78rem">Sem outros exercícios.</p>';
 
   showView('player');
 }
 
-// ============ ADMIN ============
-function openAdmin(){
-  document.getElementById('pinOv').classList.add('open');
-  document.getElementById('pinInput').value='';
-  document.getElementById('pinErr').style.display='none';
-  setTimeout(()=>document.getElementById('pinInput').focus(),100);
+// ══════════════════════════════════════════
+//  ADMIN
+// ══════════════════════════════════════════
+function showAdminView(){ renderAdmin(); showView('admin'); }
+
+async function renderAdmin(){
+  let hasPending = false;
+  try{ const r=await gsGet('getPending'); if(r.ok&&r.data&&r.data.length) hasPending=true; }catch(e){}
+
+  document.getElementById('adTabs').innerHTML = [
+    ...DAYS.map((d,i) => {
+      const has = app.days[i].blocks.some(b=>b.exercises.length>0);
+      return `<button class="tbtn${i===adTab?' on':''}${has?' has':''}" onclick="swAdTab(${i})">${DSHORT[i]}</button>`;
+    }),
+    `<button class="tbtn${'alunos'===adTab?' on':''}${hasPending?' ntf':''}" onclick="swAdTab('alunos')">👥 Alunos</button>`
+  ].join('');
+
+  renderAdTab(adTab);
 }
-function closePinOv(){ document.getElementById('pinOv').classList.remove('open') }
-function checkPin(){
-  if(document.getElementById('pinInput').value===PIN){
-    closePinOv(); renderAdmin(); showView('admin');
-  } else {
-    document.getElementById('pinErr').style.display='block';
-    document.getElementById('pinInput').value='';
+
+function swAdTab(t){ adTab=t; renderAdmin(); }
+
+function renderAdTab(t){
+  const c = document.getElementById('adContent');
+  if(t==='alunos'){
+    c.innerHTML = `
+      <div class="fcard">
+        <div class="fchd">
+          <div class="fct">👥 Alunos</div>
+          <div style="display:flex;gap:.4rem;flex-wrap:wrap">
+            <button class="btn btn-a btn-sm" onclick="openAddAluno()">➕ Cadastrar Aluno</button>
+            <button class="btn btn-g btn-sm" onclick="loadAlunos()">🔄 Carregar</button>
+          </div>
+        </div>
+        <div id="alunosList"><p style="color:var(--muted);font-size:.82rem">Clique em "Carregar".</p></div>
+      </div>`;
+    return;
   }
-}
 
-let activeTab=1; // default segunda
-function renderAdmin(){
-  // TABS
-  const tabs=document.getElementById('adminTabs');
-  const contents=document.getElementById('adminTabContents');
-  tabs.innerHTML=DAYS.map((d,i)=>{
-    const hasContent=data.days[i].blocks.some(b=>b.exercises.length>0);
-    return `<button class="tab-btn${i===activeTab?' active':''}${hasContent&&i===activeTab?' has-content':''}" onclick="switchAdminTab(${i})">${DAYS_SHORT[i]}</button>`;
-  }).join('');
-  renderAdminTab(activeTab);
-}
-
-function switchAdminTab(i){
-  activeTab=i;
-  renderAdmin();
-}
-
-function renderAdminTab(di){
-  const day=data.days[di];
-  const contents=document.getElementById('adminTabContents');
-
-  contents.innerHTML=`
-    <div class="fcard">
-      <div class="fcard-header">
-        <div class="fcard-title">⚙ Configuração do Dia — ${day.name}</div>
-        <div class="toggle-wrap">
-          <div class="toggle${day.isRest?' on':''}" id="restToggle" onclick="toggleRest(${di})"></div>
-          <span class="toggle-label">Dia de descanso</span>
-        </div>
+  const di  = parseInt(t);
+  const day = app.days[di];
+  c.innerHTML = `
+  <div class="fcard">
+    <div class="fchd">
+      <div class="fct">⚙ ${day.name}</div>
+      <div class="togrow">
+        <div class="tog${day.isRest?' on':''}" onclick="togRest(${di})"></div>
+        <span class="toglbl">Dia de descanso</span>
       </div>
-      ${day.isRest?`<p style="color:var(--muted);font-size:.85rem">Este dia está marcado como descanso. Desative para adicionar treinos.</p>`:`
-        <div class="add-block-row">
-          <input type="text" id="newBlockName" placeholder="Nome do bloco (ex: Pernas & Glúteos)">
-          <input type="text" id="newBlockIcon" placeholder="Emoji" style="width:80px">
-          <button class="btn btn-accent btn-sm" onclick="addBlock(${di})">+ Bloco</button>
-        </div>
-        <div id="blocksManage">
-          ${day.blocks.length===0?`<p style="color:var(--muted);font-size:.85rem;padding:.5rem 0">Nenhum bloco. Adicione um acima.</p>`:
-            day.blocks.map((b,bi)=>renderBlockManage(di,bi,b)).join('')
-          }
-        </div>
-      `}
     </div>
-  `;
+    ${day.isRest ? `<p style="color:var(--muted);font-size:.82rem">Desative para adicionar treinos.</p>` : `
+      <div class="ablockrow">
+        <input type="text" id="nbN" placeholder="Nome do bloco (ex: Pernas & Glúteos)" style="flex:1">
+        <input type="text" id="nbI" placeholder="Emoji" style="width:72px">
+        <button class="btn btn-a btn-sm" onclick="addBlock(${di})">+ Bloco</button>
+      </div>
+      <div id="blkCont">
+        ${day.blocks.length===0
+          ? `<p style="color:var(--muted);font-size:.82rem;padding:.3rem 0">Nenhum bloco. Adicione acima.</p>`
+          : day.blocks.map((b,bi) => buildBlockAdmin(di,bi,b)).join('')}
+      </div>
+    `}
+  </div>`;
 }
 
-function renderBlockManage(di,bi,block){
+function buildBlockAdmin(di, bi, b){
   return `
-  <div class="fcard" style="margin-bottom:.75rem;padding:1.1rem">
-    <div class="block-manage-header">
-      <span class="block-icon" style="font-size:1.2rem">${block.icon||'💪'}</span>
-      <span class="block-manage-name">${block.name}</span>
-      <span class="block-manage-count">${block.exercises.length} exercício${block.exercises.length!==1?'s':''}</span>
-      <div class="block-manage-actions">
-        <button class="btn btn-red btn-sm" onclick="deleteBlock(${di},${bi})">🗑</button>
+  <div class="fcard" style="background:var(--bg3);margin-bottom:.7rem;padding:1.05rem">
+    <div class="fchd">
+      <div class="fct">${b.icon||'💪'} ${b.name}
+        <span style="color:var(--muted);font-size:.75rem;font-family:'DM Sans',sans-serif;font-weight:400">(${b.exercises.length})</span>
       </div>
+      <button class="btn btn-r btn-sm" onclick="delBlock(${di},${bi})">🗑 Bloco</button>
     </div>
-
-    <div style="margin-top:1rem">
-      ${block.exercises.map((ex,ei)=>renderExListItem(di,bi,ei,ex)).join('')}
-    </div>
-
-    <!-- ADD EXERCISE FORM -->
-    <div style="margin-top:.75rem;padding-top:.75rem;border-top:1px solid var(--border)">
+    ${b.exercises.map((ex,ei) => {
+      const id = ytId(ex.url);
+      return `<div class="exli">
+        <div class="exlth">${id?`<img src="${ytThumb(id)}" onerror="this.parentNode.textContent='${ex.emoji||'💪'}'">`:ex.emoji||'💪'}</div>
+        <div class="exli-info">
+          <div class="exli-name">${ex.name}</div>
+          <div class="exli-meta">${[ex.series?ex.series+'x':null,ex.reps,ex.rest&&ex.rest!=='—'?'↺'+ex.rest:null].filter(Boolean).join(' · ')}</div>
+        </div>
+        <div class="exli-act">
+          <button class="btn btn-g btn-sm" onclick="openEdit(${di},${bi},${ei})">✏</button>
+          <button class="btn btn-r btn-sm" onclick="delEx(${di},${bi},${ei})">🗑</button>
+        </div>
+      </div>`;
+    }).join('')}
+    <div style="margin-top:.72rem;padding-top:.72rem;border-top:1px solid var(--border)">
+      <div style="font-size:.65rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.07em;margin-bottom:.58rem">➕ Novo Exercício</div>
       <div class="fgrid">
-        <div class="fg full">
-          <label>Nome do Exercício *</label>
-          <input type="text" id="exName_${di}_${bi}" placeholder="Ex: Supino Reto com Barra">
-          <div class="search-hint" id="hint_${di}_${bi}">🔍 O vídeo será buscado automaticamente no YouTube pelo nome</div>
-        </div>
-        <div class="fg"><label>Séries</label><input type="text" id="exSeries_${di}_${bi}" placeholder="4"></div>
-        <div class="fg"><label>Repetições</label><input type="text" id="exReps_${di}_${bi}" placeholder="10-12"></div>
-        <div class="fg"><label>Descanso</label><input type="text" id="exRest_${di}_${bi}" placeholder="60s"></div>
-        <div class="fg"><label>Emoji</label><input type="text" id="exEmoji_${di}_${bi}" placeholder="💪"></div>
-        <div class="fg full">
-          <label>Link YouTube (opcional)</label>
-          <input type="url" id="exUrl_${di}_${bi}" placeholder="Cole o link ou deixe vazio para busca automática">
-        </div>
-        <div class="fg full">
-          <label>Observações</label>
-          <textarea id="exObs_${di}_${bi}" placeholder="Dicas de execução..."></textarea>
-        </div>
+        <div class="fg full"><label>Nome *</label><input type="text" id="eN_${di}_${bi}" placeholder="Ex: Agachamento Livre"></div>
+        <div class="fg"><label>Séries</label><input type="text" id="eS_${di}_${bi}" placeholder="4"></div>
+        <div class="fg"><label>Repetições</label><input type="text" id="eR_${di}_${bi}" placeholder="10-12"></div>
+        <div class="fg"><label>Descanso</label><input type="text" id="eT_${di}_${bi}" placeholder="60s"></div>
+        <div class="fg"><label>Emoji</label><input type="text" id="eE_${di}_${bi}" placeholder="💪"></div>
+        <div class="fg full"><label>Link YouTube (opcional)</label><input type="url" id="eU_${di}_${bi}" placeholder="https://youtube.com/watch?v=..."></div>
+        <div class="fg full"><label>Observações</label><textarea id="eO_${di}_${bi}" placeholder="Dicas de execução..."></textarea></div>
       </div>
-      <div class="ffoot" style="margin-top:.85rem">
-        <button class="btn btn-accent btn-sm" onclick="addExercise(${di},${bi})">+ Adicionar Exercício</button>
-      </div>
+      <div class="ffoot"><button class="btn btn-a btn-sm" onclick="addEx(${di},${bi})">➕ Adicionar</button></div>
     </div>
   </div>`;
 }
 
-function renderExListItem(di,bi,ei,ex){
-  const thumb=ex.ytId?ytThumb(ex.ytId):null;
-  return `
-  <div class="ex-list-item">
-    <div class="ex-list-thumb">
-      ${thumb?`<img src="${thumb}" onerror="this.parentNode.textContent='${ex.emoji||'💪'}'">`:(ex.emoji||'💪')}
-    </div>
-    <div class="ex-list-info">
-      <div class="ex-list-name">${ex.name}</div>
-      <div class="ex-list-meta">
-        ${[ex.series?`${ex.series}x`:null, ex.reps||null, ex.rest&&ex.rest!=='—'?`descanso ${ex.rest}`:null].filter(Boolean).join(' · ')}
-      </div>
-    </div>
-    <div class="ex-list-actions">
-      <button class="btn btn-ghost btn-sm" onclick="openEditEx(${di},${bi},${ei})">✏</button>
-      <button class="btn btn-red btn-sm" onclick="deleteEx(${di},${bi},${ei})">🗑</button>
-    </div>
-  </div>`;
+// ─── TREINO ACTIONS ──────────────────
+async function togRest(di){ app.days[di].isRest=!app.days[di].isRest; await saveWorkouts(); renderAdmin(); }
+
+async function addBlock(di){
+  const n=document.getElementById('nbN').value.trim();
+  if(!n){toast('Informe o nome do bloco','err');return;}
+  app.days[di].blocks.push({name:n, icon:document.getElementById('nbI').value.trim()||'💪', exercises:[]});
+  await saveWorkouts(); renderAdmin(); toast('✅ Bloco adicionado!','ok');
 }
-
-// ============ ADMIN ACTIONS ============
-function toggleRest(di){
-  data.days[di].isRest=!data.days[di].isRest;
-  save(); renderAdminTab(di);
+async function delBlock(di,bi){
+  if(!confirm('Remover bloco e todos os exercícios?'))return;
+  app.days[di].blocks.splice(bi,1);
+  await saveWorkouts(); renderAdmin(); toast('🗑 Bloco removido','ok');
 }
-
-function addBlock(di){
-  const name=document.getElementById('newBlockName').value.trim();
-  if(!name){showToast('❗ Informe o nome do bloco','err');return;}
-  const icon=document.getElementById('newBlockIcon').value.trim()||'💪';
-  data.days[di].blocks.push({name,icon,exercises:[]});
-  save(); renderAdmin(); showToast('✅ Bloco adicionado!','ok');
-}
-
-function deleteBlock(di,bi){
-  if(!confirm('Remover este bloco e todos os exercícios?'))return;
-  data.days[di].blocks.splice(bi,1);
-  save(); renderAdmin(); showToast('🗑 Bloco removido','ok');
-}
-
-function addExercise(di,bi){
-  const name=document.getElementById(`exName_${di}_${bi}`).value.trim();
-  if(!name){showToast('❗ Informe o nome do exercício','err');return;}
-
-  const url=document.getElementById(`exUrl_${di}_${bi}`).value.trim();
-  const ytId=getYtId(url)||'';
-
-  const ex={
-    id:uid(),
-    name,
-    series:document.getElementById(`exSeries_${di}_${bi}`).value.trim(),
-    reps:document.getElementById(`exReps_${di}_${bi}`).value.trim(),
-    rest:document.getElementById(`exRest_${di}_${bi}`).value.trim(),
-    emoji:document.getElementById(`exEmoji_${di}_${bi}`).value.trim()||'💪',
-    url,
-    ytId,
-    obs:document.getElementById(`exObs_${di}_${bi}`).value.trim()
-  };
-
-  data.days[di].blocks[bi].exercises.push(ex);
-  save(); renderAdmin();
-  showToast(`✅ "${name}" adicionado!`,'ok');
-}
-
-function deleteEx(di,bi,ei){
-  const name=data.days[di].blocks[bi].exercises[ei].name;
-  if(!confirm(`Remover "${name}"?`))return;
-  data.days[di].blocks[bi].exercises.splice(ei,1);
-  save(); renderAdmin(); showToast('🗑 Exercício removido','ok');
-}
-
-// EDIT MODAL
-function openEditEx(di,bi,ei){
-  editingExRef={di,bi,ei};
-  const ex=data.days[di].blocks[bi].exercises[ei];
-  document.getElementById('eeName').value=ex.name;
-  document.getElementById('eeSeries').value=ex.series||'';
-  document.getElementById('eeReps').value=ex.reps||'';
-  document.getElementById('eeRest').value=ex.rest||'';
-  document.getElementById('eeEmoji').value=ex.emoji||'';
-  document.getElementById('eeUrl').value=ex.url||'';
-  document.getElementById('eeObs').value=ex.obs||'';
-  document.getElementById('editModal').classList.add('open');
-}
-function closeEditModal(){
-  document.getElementById('editModal').classList.remove('open');
-  editingExRef=null;
-}
-function saveEditEx(){
-  if(!editingExRef)return;
-  const {di,bi,ei}=editingExRef;
-  const url=document.getElementById('eeUrl').value.trim();
-  const ytId=getYtId(url)||'';
-  const ex=data.days[di].blocks[bi].exercises[ei];
-  Object.assign(ex,{
-    name:document.getElementById('eeName').value.trim(),
-    series:document.getElementById('eeSeries').value.trim(),
-    reps:document.getElementById('eeReps').value.trim(),
-    rest:document.getElementById('eeRest').value.trim(),
-    emoji:document.getElementById('eeEmoji').value.trim()||'💪',
-    url, ytId,
-    obs:document.getElementById('eeObs').value.trim()
+async function addEx(di,bi){
+  const n=document.getElementById(`eN_${di}_${bi}`).value.trim();
+  if(!n){toast('Informe o nome','err');return;}
+  app.days[di].blocks[bi].exercises.push({
+    id:uid(), name:n,
+    series:document.getElementById(`eS_${di}_${bi}`).value.trim(),
+    reps:  document.getElementById(`eR_${di}_${bi}`).value.trim(),
+    rest:  document.getElementById(`eT_${di}_${bi}`).value.trim(),
+    emoji: document.getElementById(`eE_${di}_${bi}`).value.trim()||'💪',
+    url:   document.getElementById(`eU_${di}_${bi}`).value.trim(),
+    obs:   document.getElementById(`eO_${di}_${bi}`).value.trim()
   });
-  save(); closeEditModal(); renderAdmin();
-  showToast('✅ Exercício atualizado!','ok');
+  await saveWorkouts(); renderAdmin(); toast(`✅ "${n}" adicionado!`,'ok');
+}
+async function delEx(di,bi,ei){
+  const n=app.days[di].blocks[bi].exercises[ei].name;
+  if(!confirm(`Remover "${n}"?`))return;
+  app.days[di].blocks[bi].exercises.splice(ei,1);
+  await saveWorkouts(); renderAdmin(); toast('🗑 Removido','ok');
+}
+function openEdit(di,bi,ei){
+  editRef={di,bi,ei};
+  const ex=app.days[di].blocks[bi].exercises[ei];
+  document.getElementById('eNm').value  = ex.name;
+  document.getElementById('eSr').value  = ex.series||'';
+  document.getElementById('eRp').value  = ex.reps||'';
+  document.getElementById('eRt').value  = ex.rest||'';
+  document.getElementById('eEm').value  = ex.emoji||'';
+  document.getElementById('eUrl').value = ex.url||'';
+  document.getElementById('eObs').value = ex.obs||'';
+  document.getElementById('editMov').classList.add('open');
+}
+function closeEdit(){ document.getElementById('editMov').classList.remove('open'); editRef=null; }
+async function saveEdit(){
+  if(!editRef) return;
+  const {di,bi,ei}=editRef;
+  Object.assign(app.days[di].blocks[bi].exercises[ei], {
+    name:  document.getElementById('eNm').value.trim(),
+    series:document.getElementById('eSr').value.trim(),
+    reps:  document.getElementById('eRp').value.trim(),
+    rest:  document.getElementById('eRt').value.trim(),
+    emoji: document.getElementById('eEm').value.trim()||'💪',
+    url:   document.getElementById('eUrl').value.trim(),
+    obs:   document.getElementById('eObs').value.trim()
+  });
+  await saveWorkouts(); closeEdit(); renderAdmin(); toast('✅ Atualizado!','ok');
+}
+async function syncAll(){ toast('🔄 Sincronizando...','warn'); await loadWorkouts(); renderAdmin(); toast('✅ Sincronizado!','ok'); }
+async function resetWorkouts(){
+  if(!confirm('Apagar TODOS os dados de treino?'))return;
+  app=defaultData(); await saveWorkouts(); renderAdmin(); toast('🔄 Resetado','ok');
 }
 
-function resetAll(){
-  if(!confirm('ATENÇÃO: Apagar TODOS os dados e restaurar padrão?'))return;
-  data=defaultData(); save(); renderAdmin();
-  showToast('🔄 Dados resetados para o padrão','ok');
+// ─── ALUNOS ──────────────────────────
+function openAddAluno(){
+  ['aNm','aUser','aPass','aEmail','aTel','aObs'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('addAlunoErr').style.display='none';
+  document.getElementById('addAlunoMov').classList.add('open');
+}
+function closeAddAluno(){ document.getElementById('addAlunoMov').classList.remove('open'); }
+
+async function submitAddAluno(){
+  const name  = document.getElementById('aNm').value.trim();
+  const login = sanitizeLogin(document.getElementById('aUser').value);
+  const pass  = document.getElementById('aPass').value;
+  const email = document.getElementById('aEmail').value.trim();
+  const tel   = document.getElementById('aTel').value.trim();
+  const obs   = document.getElementById('aObs').value.trim();
+  const err   = document.getElementById('addAlunoErr');
+  err.style.display='none';
+
+  if(!name)       { err.textContent='Informe o nome.';     err.style.display='block'; return; }
+  if(!login)      { err.textContent='Informe o usuário.';  err.style.display='block'; return; }
+  if(pass.length<4){ err.textContent='Senha mínimo 4 caracteres.'; err.style.display='block'; return; }
+
+  try {
+    // Cadastra direto como aprovado (admin cadastrou)
+    const res = await gsPost({action:'adminRegisterAluno', data:{name, login, password:pass, email, phone:tel, obs, approved:true}});
+    if(res.ok){ toast(`✅ ${name} cadastrado!`,'ok'); closeAddAluno(); loadAlunos(); }
+    else { err.textContent=res.msg||'Erro.'; err.style.display='block'; }
+  } catch(e){ err.textContent='Erro de conexão.'; err.style.display='block'; }
 }
 
-// ============ TOAST ============
-function showToast(msg,type='ok'){
-  const t=document.getElementById('toast');
-  document.getElementById('toastMsg').textContent=msg;
-  t.className=`toast ${type} show`;
-  setTimeout(()=>t.classList.remove('show'),3000);
+async function loadAlunos(){
+  const c = document.getElementById('alunosList');
+  c.innerHTML='<p style="color:var(--muted);font-size:.82rem">⏳ Carregando...</p>';
+  try {
+    const [ra, rp] = await Promise.all([gsGet('getAlunos'), gsGet('getPending')]);
+    const aprovados = (ra.ok&&ra.data) ? ra.data : [];
+    const pendentes = (rp.ok&&rp.data) ? rp.data : [];
+    let html = '';
+
+    if(pendentes.length){
+      html += `<div class="pnd-badge">⏳ ${pendentes.length} aguardando aprovação</div>`;
+      html += pendentes.map(a => {
+        const init=(a.name||'?').split(' ').map(w=>w[0]).join('').slice(0,2).toUpperCase();
+        return `<div class="aluno-row">
+          <div class="aav pnd">${init}</div>
+          <div class="ainfo">
+            <div class="aname">${a.name}</div>
+            <div class="ameta">@${a.login}${a.email?' · '+a.email:''}</div>
+            <div class="adate">${a.date||''}${a.phone?' · 📱 '+a.phone:''}</div>
+          </div>
+          <span class="abadge bpnd">Pendente</span>
+          <div class="aact">
+            <button class="btn btn-gr btn-sm" onclick="approveAluno('${a.login}','${a.name}')">✅ Aprovar</button>
+            <button class="btn btn-r btn-sm" onclick="rejectAluno('${a.login}','${a.name}')">✕</button>
+          </div>
+        </div>`;
+      }).join('');
+      if(aprovados.length) html+=`<div style="border-top:1px solid var(--border);margin:.85rem 0"></div>`;
+    }
+
+    html += aprovados.map(a => {
+      const init=(a.name||'?').split(' ').map(w=>w[0]).join('').slice(0,2).toUpperCase();
+      const hasPlan = a.plan && Object.keys(a.plan).length>0;
+      return `<div class="aluno-row">
+        <div class="aav">${init}</div>
+        <div class="ainfo">
+          <div class="aname">${a.name}</div>
+          <div class="ameta">@${a.login}${a.email?' · '+a.email:''}</div>
+          <div class="adate">${a.date||''}${a.phone?' · 📱 '+a.phone:''}${a.obs?' · '+a.obs:''}</div>
+        </div>
+        <span class="abadge bok">Ativo</span>
+        <div class="aact">
+          <button class="btn btn-g btn-sm" title="Vincular plano" onclick='openPlanModal(${JSON.stringify(a)})'>📋 Plano</button>
+          <button class="btn btn-r btn-sm" onclick="removeAluno('${a.login}','${a.name}')">🗑</button>
+        </div>
+      </div>`;
+    }).join('');
+
+    if(!aprovados.length && !pendentes.length) html='<p style="color:var(--muted);font-size:.82rem">Nenhum aluno cadastrado.</p>';
+    c.innerHTML=html;
+  } catch(e){ c.innerHTML='<p style="color:var(--red);font-size:.81rem">Erro ao carregar.</p>'; }
 }
 
-// ============ SHOW HINT ON EXERCISE NAME FIELD ============
-document.addEventListener('focus',e=>{
-  if(e.target.id&&e.target.id.startsWith('exName_')){
-    const hint=document.getElementById('hint_'+e.target.id.slice(7));
-    if(hint) hint.style.display='block';
+async function approveAluno(login, name){
+  toast('⏳ Aprovando...','warn');
+  try {
+    const r = await gsPost({action:'approveAluno', data:{login}});
+    if(r.ok){ toast(`✅ ${name} aprovado!`,'ok'); loadAlunos(); }
+    else toast('Erro: '+r.msg,'err');
+  } catch(e){ toast('Erro de conexão','err'); }
+}
+async function rejectAluno(login, name){
+  if(!confirm(`Recusar cadastro de "${name}"?`))return;
+  try {
+    const r = await gsPost({action:'rejectAluno', data:{login}});
+    if(r.ok){ toast('🗑 Recusado.','ok'); loadAlunos(); }
+    else toast('Erro: '+r.msg,'err');
+  } catch(e){ toast('Erro de conexão','err'); }
+}
+async function removeAluno(login, name){
+  if(!confirm(`Remover aluno "${name}"? Esta ação é irreversível.`))return;
+  try {
+    const r = await gsPost({action:'removeAluno', data:{login}});
+    if(r.ok){ toast('🗑 Aluno removido.','ok'); loadAlunos(); }
+    else toast('Erro: '+r.msg,'err');
+  } catch(e){ toast('Erro de conexão','err'); }
+}
+
+// ─── VINCULAR PLANO ──────────────────
+function openPlanModal(aluno){
+  planRef = {login: aluno.login, name: aluno.name, currentPlan: aluno.plan||{}};
+  document.getElementById('planModalTitle').textContent = `📋 Plano — ${aluno.name}`;
+
+  const c = document.getElementById('planContent');
+  c.innerHTML = DAYS.map((dname,di) => {
+    const day = app.days[di];
+    if(day.isRest || !day.blocks.length) return '';
+    const dayPlan = planRef.currentPlan[di] || {};
+
+    return `<div class="day-plan-block">
+      <div class="dpb-hdr">
+        <span class="dpb-name">${DSHORT[di]} — ${dname}</span>
+        <label style="display:flex;align-items:center;gap:.4rem;cursor:pointer;font-size:.72rem;color:var(--muted)">
+          <input type="checkbox" id="dayAll_${di}" onchange="toggleAllDay(${di})" style="accent-color:var(--accent)">
+          Todos
+        </label>
+      </div>
+      ${day.blocks.map((b,bi) => {
+        const blockPlan = dayPlan[bi];
+        return `<div style="margin-bottom:.55rem">
+          <div style="font-size:.68rem;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.07em;margin-bottom:.3rem">${b.icon||'💪'} ${b.name}</div>
+          <div class="ex-check-list">
+            ${b.exercises.map(ex => {
+              const checked = !blockPlan || blockPlan.includes(ex.id);
+              return `<label class="ex-check">
+                <input type="checkbox" id="ex_${di}_${bi}_${ex.id}" value="${ex.id}" ${checked?'checked':''}>
+                <span class="ex-check-label">${ex.name}</span>
+                ${ex.series?`<span class="chip cs" style="flex-shrink:0">${ex.series}x</span>`:''}
+                ${ex.reps?`<span class="chip cr" style="flex-shrink:0">${ex.reps}</span>`:''}
+              </label>`;
+            }).join('')}
+          </div>
+        </div>`;
+      }).join('')}
+    </div>`;
+  }).join('') || '<p style="color:var(--muted);font-size:.83rem">Nenhum treino cadastrado ainda. Cadastre treinos primeiro.</p>';
+
+  document.getElementById('planMov').classList.add('open');
+}
+
+function toggleAllDay(di){
+  const allChecked = document.getElementById(`dayAll_${di}`).checked;
+  const day = app.days[di];
+  day.blocks.forEach((b,bi) => {
+    b.exercises.forEach(ex => {
+      const el = document.getElementById(`ex_${di}_${bi}_${ex.id}`);
+      if(el) el.checked = allChecked;
+    });
+  });
+}
+
+function closePlanModal(){ document.getElementById('planMov').classList.remove('open'); planRef=null; }
+
+async function savePlan(){
+  if(!planRef) return;
+  const plan = {};
+  app.days.forEach((day,di) => {
+    if(day.isRest) return;
+    plan[di] = {};
+    day.blocks.forEach((b,bi) => {
+      const selected = b.exercises
+        .filter(ex => { const el=document.getElementById(`ex_${di}_${bi}_${ex.id}`); return el&&el.checked; })
+        .map(ex => ex.id);
+      if(selected.length < b.exercises.length) plan[di][bi] = selected; // só salva se for seleção parcial
+    });
+    if(!Object.keys(plan[di]).length) delete plan[di];
+  });
+
+  toast('💾 Salvando plano...','warn');
+  try {
+    const r = await gsPost({action:'saveAlunoPlano', data:{login:planRef.login, plan}});
+    if(r.ok){ toast(`✅ Plano de ${planRef.name} salvo!`,'ok'); closePlanModal(); loadAlunos(); }
+    else toast('Erro: '+r.msg,'err');
+  } catch(e){ toast('Erro de conexão','err'); }
+}
+
+// ══════════════════════════════════════════
+//  INIT
+// ══════════════════════════════════════════
+async function init(){
+  const saved = localStorage.getItem(SK);
+  if(saved){
+    try {
+      sess = JSON.parse(saved);
+      renderHeader();
+      document.getElementById('hdr').style.display='flex';
+      await loadWorkouts();
+      renderHome();
+      showView('home');
+    } catch(e){
+      sess=null; localStorage.removeItem(SK); showView('auth');
+    }
+  } else {
+    showView('auth');
   }
-},true);
+  document.getElementById('ls').style.display='none';
+}
 
-// ============ INIT ============
-load();
-renderHome();
+init();
 </script>
+
+<!--
+════════════════════════════════════════════════════════════════
+  APPS SCRIPT ATUALIZADO — Substitua TODO o código no seu GS
+════════════════════════════════════════════════════════════════
+
+const SS = SpreadsheetApp.getActiveSpreadsheet();
+
+function doPost(e) {
+  try {
+    const p = JSON.parse(e.postData.contents);
+    const actions = {
+      saveWorkouts:      ()=>saveWorkouts(p.data),
+      getWorkouts:       ()=>getWorkouts(),
+      registerAluno:     ()=>registerAluno(p.data),
+      adminRegisterAluno:()=>adminRegisterAluno(p.data),
+      loginAluno:        ()=>loginAluno(p.data),
+      getAlunos:         ()=>getAlunos(),
+      getPending:        ()=>getPending(),
+      approveAluno:      ()=>approveAluno(p.data),
+      rejectAluno:       ()=>rejectAluno(p.data),
+      removeAluno:       ()=>removeAluno(p.data),
+      saveAlunoPlano:    ()=>saveAlunoPlano(p.data),
+    };
+    const fn = actions[p.action];
+    return out(fn ? fn() : {ok:false,msg:'Ação desconhecida'});
+  } catch(err){ return out({ok:false,msg:err.toString()}); }
+}
+
+function doGet(e) {
+  const a = e.parameter.action||'getWorkouts';
+  const map = {
+    getWorkouts: getWorkouts,
+    getAlunos:   getAlunos,
+    getPending:  getPending,
+  };
+  return out(map[a] ? map[a]() : {ok:false,msg:'GET inválido'});
+}
+
+function out(obj){
+  return ContentService.createTextOutput(JSON.stringify(obj))
+    .setMimeType(ContentService.MimeType.JSON);
+}
+
+function getSheet(name){
+  return SS.getSheetByName(name) || SS.insertSheet(name);
+}
+
+// ── TREINOS ──
+function saveWorkouts(data){
+  const sh=getSheet('Exercicios'); sh.clearContents();
+  sh.appendRow(['json']); sh.appendRow([JSON.stringify(data)]);
+  return {ok:true};
+}
+function getWorkouts(){
+  const sh=SS.getSheetByName('Exercicios');
+  if(!sh||sh.getLastRow()<2) return {ok:true,data:null};
+  try{ return {ok:true,data:JSON.parse(sh.getRange(2,1).getValue())}; }
+  catch(e){ return {ok:true,data:null}; }
+}
+
+// ── ALUNOS ──
+// Colunas: Nome | Login | Senha | Email | Telefone | Data | Obs | Plano(JSON)
+function getAlunosSheet(){ return getSheet('Alunos'); }
+function getPendentesSheet(){ return getSheet('Pendentes'); }
+function HEADERS(){ return ['Nome','Login','Senha','Email','Telefone','Data','Obs','Plano']; }
+
+function sheetRows(sh){
+  if(sh.getLastRow()<2) return [];
+  return sh.getRange(2,1,sh.getLastRow()-1,8).getValues();
+}
+
+function registerAluno(d){
+  const shA=getAlunosSheet(); const shP=getPendentesSheet();
+  if(shP.getLastRow()===0) shP.appendRow(HEADERS());
+  if(shA.getLastRow()===0) shA.appendRow(HEADERS());
+  const login=d.login.toLowerCase().trim();
+  for(const r of [...sheetRows(shA),...sheetRows(shP)])
+    if(r[1]===login) return {ok:false,msg:'Usuário já existe'};
+  shP.appendRow([d.name,login,d.password,d.email||'',d.phone||'',
+    Utilities.formatDate(new Date(),'America/Sao_Paulo','dd/MM/yyyy'),'','']);
+  return {ok:true};
+}
+
+function adminRegisterAluno(d){
+  const shA=getAlunosSheet();
+  if(shA.getLastRow()===0) shA.appendRow(HEADERS());
+  const login=d.login.toLowerCase().trim();
+  for(const r of sheetRows(shA))
+    if(r[1]===login) return {ok:false,msg:'Usuário já existe'};
+  shA.appendRow([d.name,login,d.password,d.email||'',d.phone||'',
+    Utilities.formatDate(new Date(),'America/Sao_Paulo','dd/MM/yyyy'),d.obs||'','']);
+  return {ok:true};
+}
+
+function loginAluno(d){
+  const login=(d.login||'').toLowerCase().trim();
+  const sh=getAlunosSheet();
+  for(const r of sheetRows(sh)){
+    if((r[1]===login||r[3]===login)&&r[2]===d.password){
+      let plan=null;
+      try{ if(r[7]) plan=JSON.parse(r[7]); }catch(e){}
+      return {ok:true,user:{name:r[0],login:r[1],email:r[3],plan}};
+    }
+  }
+  const shP=getPendentesSheet();
+  for(const r of sheetRows(shP))
+    if((r[1]===login||r[3]===login)&&r[2]===d.password)
+      return {ok:false,status:'pendente',msg:'Aguardando aprovação'};
+  return {ok:false,msg:'Usuário ou senha incorretos'};
+}
+
+function getAlunos(){
+  return {ok:true, data:sheetRows(getAlunosSheet()).map(r=>{
+    let plan=null;
+    try{ if(r[7]) plan=JSON.parse(r[7]); }catch(e){}
+    return {name:r[0],login:r[1],email:r[3],phone:r[4],date:r[5],obs:r[6],plan};
+  })};
+}
+
+function getPending(){
+  return {ok:true, data:sheetRows(getPendentesSheet()).map(r=>({
+    name:r[0],login:r[1],email:r[3],phone:r[4],date:r[5]
+  }))};
+}
+
+function approveAluno(d){
+  const shP=getPendentesSheet(); const rows=sheetRows(shP);
+  const login=(d.login||'').toLowerCase();
+  for(let i=0;i<rows.length;i++){
+    if(rows[i][1]===login){
+      const shA=getAlunosSheet();
+      if(shA.getLastRow()===0) shA.appendRow(HEADERS());
+      shA.appendRow([...rows[i].slice(0,8)]);
+      shP.deleteRow(i+2);
+      return {ok:true};
+    }
+  }
+  return {ok:false,msg:'Não encontrado nos pendentes'};
+}
+
+function rejectAluno(d){
+  const sh=getPendentesSheet(); const rows=sheetRows(sh);
+  const login=(d.login||'').toLowerCase();
+  for(let i=0;i<rows.length;i++)
+    if(rows[i][1]===login){ sh.deleteRow(i+2); return {ok:true}; }
+  return {ok:false,msg:'Não encontrado'};
+}
+
+function removeAluno(d){
+  const sh=getAlunosSheet(); const rows=sheetRows(sh);
+  const login=(d.login||'').toLowerCase();
+  for(let i=0;i<rows.length;i++)
+    if(rows[i][1]===login){ sh.deleteRow(i+2); return {ok:true}; }
+  return {ok:false,msg:'Não encontrado'};
+}
+
+function saveAlunoPlano(d){
+  const sh=getAlunosSheet(); const rows=sheetRows(sh);
+  const login=(d.login||'').toLowerCase();
+  for(let i=0;i<rows.length;i++){
+    if(rows[i][1]===login){
+      sh.getRange(i+2,8).setValue(JSON.stringify(d.plan||{}));
+      return {ok:true};
+    }
+  }
+  return {ok:false,msg:'Aluno não encontrado'};
+}
+
+-->
 </body>
 </html>

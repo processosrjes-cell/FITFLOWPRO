@@ -1,0 +1,1106 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FitFlow Pro</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#080810;
+  --bg2:#0e0e1a;
+  --bg3:#141422;
+  --bg4:#1a1a2e;
+  --bg5:#1f1f35;
+  --accent:#e8ff00;
+  --accent-dim:rgba(232,255,0,0.12);
+  --accent-border:rgba(232,255,0,0.35);
+  --text:#eeeef5;
+  --muted:#6b6b82;
+  --muted2:#4a4a60;
+  --border:rgba(255,255,255,0.06);
+  --border2:rgba(255,255,255,0.1);
+  --red:#ff3b5c;
+  --green:#00e5a0;
+  --orange:#ff8c00;
+  --blue:#3b82f6;
+}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:'DM Sans',sans-serif;
+  min-height:100vh;
+  overflow-x:hidden;
+}
+/* grain */
+body::after{
+  content:'';position:fixed;inset:0;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events:none;z-index:0;opacity:.5;
+}
+
+/* SCROLLBAR */
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:var(--bg2)}
+::-webkit-scrollbar-thumb{background:var(--bg5);border-radius:2px}
+
+/* HEADER */
+header{
+  position:sticky;top:0;z-index:200;
+  background:rgba(8,8,16,0.92);
+  backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--border);
+  padding:0 1.5rem;
+  height:60px;
+  display:flex;align-items:center;justify-content:space-between;
+}
+.logo{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:1.7rem;letter-spacing:0.08em;color:var(--text);
+  display:flex;align-items:center;gap:0.5rem;
+}
+.logo span{color:var(--accent)}
+.logo sub{font-family:'DM Sans',sans-serif;font-size:0.6rem;font-weight:600;letter-spacing:0.12em;color:var(--muted);text-transform:uppercase;margin-left:-2px;vertical-align:3px}
+
+.header-actions{display:flex;gap:0.5rem}
+.hbtn{
+  padding:0.4rem 1rem;border-radius:8px;
+  font-size:0.78rem;font-weight:600;cursor:pointer;
+  border:1px solid var(--border2);background:var(--bg3);
+  color:var(--muted);font-family:'DM Sans',sans-serif;
+  transition:all .2s;letter-spacing:0.03em;
+}
+.hbtn:hover{color:var(--text);border-color:var(--border2)}
+.hbtn.admin-btn{border-color:var(--accent-border);color:var(--accent)}
+.hbtn.admin-btn:hover{background:var(--accent-dim)}
+
+/* VIEWS */
+.view{display:none;animation:fadeIn .3s ease}
+.view.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* ============ HOME ============ */
+.day-hero{
+  padding:2.5rem 1.5rem 1.5rem;
+  position:relative;overflow:hidden;
+}
+.day-hero::before{
+  content:'';position:absolute;top:-60px;right:-80px;
+  width:400px;height:400px;border-radius:50%;
+  background:radial-gradient(circle,rgba(232,255,0,0.06) 0%,transparent 70%);
+  pointer-events:none;
+}
+.day-label{
+  display:inline-flex;align-items:center;gap:0.5rem;
+  background:var(--accent-dim);border:1px solid var(--accent-border);
+  color:var(--accent);font-size:0.7rem;font-weight:700;
+  letter-spacing:0.12em;text-transform:uppercase;
+  padding:0.35rem 1rem;border-radius:100px;margin-bottom:1.25rem;
+}
+.day-hero h1{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(2.8rem,8vw,5rem);
+  line-height:.95;letter-spacing:0.03em;margin-bottom:.75rem;
+}
+.day-hero h1 em{color:var(--accent);font-style:normal}
+.day-subtitle{color:var(--muted);font-size:1rem;line-height:1.6;max-width:480px}
+
+/* REST DAY */
+.rest-screen{
+  text-align:center;padding:5rem 2rem;
+}
+.rest-icon{font-size:4rem;margin-bottom:1.5rem}
+.rest-screen h2{font-family:'Bebas Neue',sans-serif;font-size:2.5rem;letter-spacing:.05em;margin-bottom:.75rem}
+.rest-screen p{color:var(--muted);max-width:360px;margin:0 auto;line-height:1.7}
+
+/* DAY NAV */
+.day-nav{
+  display:flex;gap:0.4rem;padding:0 1.5rem 1.5rem;overflow-x:auto;
+  scrollbar-width:none;
+}
+.day-nav::-webkit-scrollbar{display:none}
+.day-pill{
+  flex-shrink:0;padding:.45rem 1.1rem;border-radius:100px;
+  background:var(--bg3);border:1px solid var(--border);
+  font-size:.78rem;font-weight:600;cursor:pointer;
+  color:var(--muted);transition:all .2s;white-space:nowrap;
+  font-family:'DM Sans',sans-serif;
+}
+.day-pill:hover{color:var(--text);border-color:var(--border2)}
+.day-pill.today{
+  background:var(--accent-dim);border-color:var(--accent-border);
+  color:var(--accent);
+}
+
+/* WORKOUT BLOCKS */
+.blocks-wrap{padding:0 1.5rem 4rem;max-width:1100px;margin:0 auto}
+
+.block-section{margin-bottom:2.5rem}
+.block-header{
+  display:flex;align-items:center;gap:.75rem;margin-bottom:1.25rem;
+  padding-bottom:.75rem;border-bottom:1px solid var(--border);
+}
+.block-icon{font-size:1.4rem}
+.block-title{font-family:'Bebas Neue',sans-serif;font-size:1.4rem;letter-spacing:.05em}
+.block-count{
+  margin-left:auto;font-size:.72rem;font-weight:600;
+  color:var(--muted);background:var(--bg4);
+  padding:.2rem .7rem;border-radius:100px;border:1px solid var(--border);
+}
+
+.exercises-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(260px,1fr));
+  gap:1rem;
+}
+
+/* EXERCISE CARD */
+.ex-card{
+  background:var(--bg2);border:1px solid var(--border2);
+  border-radius:14px;overflow:hidden;cursor:pointer;
+  transition:all .25s;position:relative;
+}
+.ex-card:hover{
+  transform:translateY(-3px);
+  border-color:var(--accent-border);
+  box-shadow:0 16px 40px rgba(0,0,0,.5);
+}
+.ex-card::before{
+  content:'';position:absolute;inset:0;border-radius:14px;
+  background:linear-gradient(135deg,rgba(232,255,0,0.03) 0%,transparent 60%);
+  pointer-events:none;opacity:0;transition:opacity .25s;
+}
+.ex-card:hover::before{opacity:1}
+
+.ex-thumb{
+  width:100%;aspect-ratio:16/9;
+  background:var(--bg4);position:relative;overflow:hidden;
+}
+.ex-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.ex-thumb-placeholder{
+  width:100%;height:100%;display:flex;
+  align-items:center;justify-content:center;
+  font-size:2.5rem;
+  background:linear-gradient(135deg,var(--bg4),var(--bg5));
+}
+.play-hover{
+  position:absolute;inset:0;
+  background:rgba(0,0,0,.55);
+  display:flex;align-items:center;justify-content:center;
+  opacity:0;transition:opacity .2s;
+}
+.ex-card:hover .play-hover{opacity:1}
+.play-circle{
+  width:52px;height:52px;border-radius:50%;
+  background:var(--accent);display:flex;
+  align-items:center;justify-content:center;
+  font-size:1.2rem;color:#08080f;
+}
+.yt-badge{
+  position:absolute;bottom:8px;right:8px;
+  background:rgba(255,0,0,.85);color:#fff;
+  font-size:.6rem;font-weight:700;letter-spacing:.05em;
+  padding:.15rem .5rem;border-radius:4px;text-transform:uppercase;
+}
+.ex-body{padding:1rem 1.1rem 1.1rem}
+.ex-name{font-weight:700;font-size:.95rem;line-height:1.3;margin-bottom:.35rem}
+.ex-detail{
+  display:flex;gap:.75rem;flex-wrap:wrap;margin-top:.6rem;
+}
+.ex-chip{
+  font-size:.7rem;font-weight:600;
+  padding:.2rem .65rem;border-radius:100px;
+}
+.chip-sets{background:rgba(59,130,246,.12);color:#7eb3ff}
+.chip-reps{background:rgba(0,229,160,.1);color:var(--green)}
+.chip-rest{background:rgba(255,140,0,.1);color:var(--orange)}
+.chip-tip{background:rgba(255,59,92,.1);color:var(--red)}
+.ex-obs{font-size:.78rem;color:var(--muted);line-height:1.6;margin-top:.5rem}
+
+/* SEARCHING indicator */
+.searching-badge{
+  position:absolute;bottom:8px;left:8px;
+  background:rgba(0,0,0,.75);color:var(--muted);
+  font-size:.6rem;padding:.15rem .5rem;border-radius:4px;
+  display:flex;align-items:center;gap:.3rem;
+}
+.spin{animation:spin 1s linear infinite;display:inline-block}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ============ PLAYER ============ */
+.player-wrap{max-width:1100px;margin:0 auto;padding:1.5rem}
+.back-btn{
+  display:inline-flex;align-items:center;gap:.5rem;
+  background:var(--bg3);border:1px solid var(--border2);
+  color:var(--muted);padding:.45rem 1rem;border-radius:8px;
+  cursor:pointer;font-size:.82rem;font-family:'DM Sans',sans-serif;
+  transition:all .2s;margin-bottom:1.5rem;
+}
+.back-btn:hover{color:var(--text)}
+.player-layout{display:grid;grid-template-columns:1fr 340px;gap:1.75rem}
+@media(max-width:820px){.player-layout{grid-template-columns:1fr}}
+.yt-frame{
+  width:100%;aspect-ratio:16/9;border-radius:14px;
+  overflow:hidden;background:var(--bg3);border:1px solid var(--border2);
+}
+.yt-frame iframe{width:100%;height:100%;border:none;display:block}
+.yt-frame .frame-empty{
+  width:100%;height:100%;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:1rem;color:var(--muted);font-size:.9rem;
+}
+.yt-frame .frame-empty .big{font-size:3rem}
+.player-meta{margin-top:1.25rem}
+.p-category{
+  font-size:.68rem;font-weight:700;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--accent);margin-bottom:.5rem;
+}
+.p-name{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:2rem;letter-spacing:.04em;line-height:1.1;margin-bottom:.75rem;
+}
+.p-chips{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:.75rem}
+.p-obs{color:var(--muted);font-size:.88rem;line-height:1.8}
+
+.side-card{
+  background:var(--bg2);border:1px solid var(--border2);
+  border-radius:14px;padding:1.1rem;
+}
+.side-title{
+  font-size:.68rem;font-weight:700;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--muted);margin-bottom:1rem;
+}
+.rel-item{
+  display:flex;gap:.75rem;align-items:center;
+  padding:.65rem 0;border-bottom:1px solid var(--border);
+  cursor:pointer;transition:all .2s;border-radius:6px;
+}
+.rel-item:last-child{border-bottom:none}
+.rel-item:hover{padding-left:.5rem}
+.rel-thumb-sm{
+  width:68px;height:42px;border-radius:6px;
+  background:var(--bg4);flex-shrink:0;overflow:hidden;
+  display:flex;align-items:center;justify-content:center;font-size:1.1rem;
+}
+.rel-thumb-sm img{width:100%;height:100%;object-fit:cover}
+.rel-name{font-size:.82rem;font-weight:600;line-height:1.3}
+.rel-block{font-size:.65rem;color:var(--accent);font-weight:600;letter-spacing:.06em;text-transform:uppercase;margin-bottom:.15rem}
+
+/* ============ ADMIN ============ */
+.admin-wrap{max-width:960px;margin:0 auto;padding:1.5rem}
+.admin-top-bar{
+  display:flex;align-items:center;justify-content:space-between;
+  margin-bottom:1.75rem;
+}
+.admin-top-bar h2{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:2rem;letter-spacing:.06em;
+}
+.admin-top-bar p{color:var(--muted);font-size:.85rem;margin-top:.15rem}
+
+/* TABS */
+.tab-bar{
+  display:flex;gap:.25rem;background:var(--bg2);
+  border:1px solid var(--border2);border-radius:10px;
+  padding:.3rem;margin-bottom:1.5rem;overflow-x:auto;
+  scrollbar-width:none;
+}
+.tab-bar::-webkit-scrollbar{display:none}
+.tab-btn{
+  flex-shrink:0;padding:.5rem 1.1rem;border-radius:7px;
+  font-size:.8rem;font-weight:600;cursor:pointer;border:none;
+  background:transparent;color:var(--muted);
+  font-family:'DM Sans',sans-serif;
+  transition:all .2s;white-space:nowrap;
+}
+.tab-btn.active{background:var(--bg5);color:var(--text)}
+.tab-btn.active.has-content{color:var(--accent)}
+
+.tab-content{display:none}
+.tab-content.active{display:block}
+
+/* FORM CARD */
+.fcard{
+  background:var(--bg2);border:1px solid var(--border2);
+  border-radius:14px;padding:1.5rem;margin-bottom:1.25rem;
+}
+.fcard-header{
+  display:flex;align-items:center;justify-content:space-between;
+  margin-bottom:1.25rem;
+}
+.fcard-title{
+  font-family:'Bebas Neue',sans-serif;font-size:1.1rem;
+  letter-spacing:.06em;display:flex;align-items:center;gap:.5rem;
+}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:.85rem}
+@media(max-width:540px){.fgrid{grid-template-columns:1fr}}
+.fg{display:flex;flex-direction:column;gap:.4rem}
+.fg.full{grid-column:1/-1}
+label{font-size:.72rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.07em}
+input[type=text],input[type=url],select,textarea{
+  background:var(--bg4);border:1px solid var(--border2);
+  color:var(--text);padding:.6rem .9rem;border-radius:9px;
+  font-size:.88rem;font-family:'DM Sans',sans-serif;
+  outline:none;transition:border-color .2s;width:100%;
+}
+input:focus,select:focus,textarea:focus{border-color:var(--accent)}
+input::placeholder,textarea::placeholder{color:var(--muted2)}
+select option{background:var(--bg4)}
+textarea{resize:vertical;min-height:68px}
+.ffoot{
+  display:flex;justify-content:flex-end;gap:.6rem;
+  margin-top:1.1rem;padding-top:1rem;border-top:1px solid var(--border);
+}
+.btn{
+  padding:.5rem 1.25rem;border-radius:8px;
+  font-size:.82rem;font-weight:600;cursor:pointer;border:none;
+  font-family:'DM Sans',sans-serif;transition:all .2s;
+}
+.btn-accent{background:var(--accent);color:#08080f}
+.btn-accent:hover{filter:brightness(1.1);transform:translateY(-1px)}
+.btn-ghost{background:var(--bg4);color:var(--muted);border:1px solid var(--border2)}
+.btn-ghost:hover{color:var(--text)}
+.btn-red{background:rgba(255,59,92,.12);color:var(--red);border:1px solid rgba(255,59,92,.25)}
+.btn-red:hover{background:rgba(255,59,92,.22)}
+.btn-sm{padding:.32rem .8rem;font-size:.74rem}
+
+/* EXERCISE LIST IN ADMIN */
+.ex-list-item{
+  background:var(--bg3);border:1px solid var(--border);
+  border-radius:10px;padding:.85rem 1rem;
+  display:flex;align-items:center;gap:.85rem;margin-bottom:.6rem;
+  transition:border-color .2s;
+}
+.ex-list-item:hover{border-color:var(--border2)}
+.ex-list-thumb{
+  width:72px;height:44px;border-radius:7px;
+  background:var(--bg5);flex-shrink:0;overflow:hidden;
+  display:flex;align-items:center;justify-content:center;font-size:1.2rem;
+}
+.ex-list-thumb img{width:100%;height:100%;object-fit:cover}
+.ex-list-info{flex:1;min-width:0}
+.ex-list-name{font-weight:600;font-size:.88rem;margin-bottom:.15rem}
+.ex-list-meta{font-size:.72rem;color:var(--muted);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.ex-list-actions{display:flex;gap:.4rem;flex-shrink:0}
+
+/* DAY HEADER IN ADMIN */
+.day-admin-header{
+  display:flex;align-items:center;justify-content:space-between;
+  background:var(--bg3);border:1px solid var(--border2);
+  border-radius:10px;padding:.9rem 1.1rem;margin-bottom:.85rem;
+}
+.day-admin-name{font-family:'Bebas Neue',sans-serif;font-size:1.1rem;letter-spacing:.05em}
+.day-admin-info{font-size:.75rem;color:var(--muted);margin-top:.1rem}
+
+/* REST TOGGLE */
+.toggle-wrap{display:flex;align-items:center;gap:.75rem}
+.toggle{
+  width:44px;height:24px;background:var(--bg5);
+  border-radius:100px;position:relative;cursor:pointer;
+  border:1px solid var(--border2);transition:background .2s;
+}
+.toggle.on{background:var(--accent)}
+.toggle::after{
+  content:'';position:absolute;top:3px;left:3px;
+  width:16px;height:16px;border-radius:50%;
+  background:#fff;transition:left .2s;
+}
+.toggle.on::after{left:23px;background:#08080f}
+.toggle-label{font-size:.78rem;color:var(--muted);font-weight:500}
+
+/* BLOCK MANAGER */
+.block-manage{
+  background:var(--bg4);border:1px solid var(--border);
+  border-radius:10px;padding:.85rem 1rem;margin-bottom:.6rem;
+}
+.block-manage-header{display:flex;align-items:center;gap:.75rem}
+.block-manage-name{font-weight:600;font-size:.9rem}
+.block-manage-count{font-size:.72rem;color:var(--muted)}
+.block-manage-actions{margin-left:auto;display:flex;gap:.4rem}
+
+/* MODAL */
+.modal-ov{
+  position:fixed;inset:0;background:rgba(0,0,0,.85);
+  z-index:1000;display:none;align-items:center;
+  justify-content:center;padding:1rem;
+}
+.modal-ov.open{display:flex}
+.modal{
+  background:var(--bg2);border:1px solid var(--border2);
+  border-radius:18px;padding:1.75rem;max-width:560px;width:100%;
+  max-height:90vh;overflow-y:auto;
+}
+.modal-hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.5rem}
+.modal-hd h3{font-family:'Bebas Neue',sans-serif;font-size:1.3rem;letter-spacing:.05em}
+.close-x{
+  width:30px;height:30px;border-radius:7px;background:var(--bg4);
+  border:1px solid var(--border2);color:var(--muted);cursor:pointer;
+  font-size:.9rem;display:flex;align-items:center;justify-content:center;
+}
+.close-x:hover{color:var(--text)}
+
+/* PIN */
+.pin-ov{
+  position:fixed;inset:0;background:rgba(0,0,0,.95);
+  z-index:2000;display:none;align-items:center;
+  justify-content:center;flex-direction:column;
+}
+.pin-ov.open{display:flex}
+.pin-box{
+  background:var(--bg2);border:1px solid var(--border2);
+  border-radius:20px;padding:2.5rem;text-align:center;
+  max-width:340px;width:90%;
+}
+.pin-icon{font-size:2.5rem;margin-bottom:1rem}
+.pin-box h3{font-family:'Bebas Neue',sans-serif;font-size:1.6rem;letter-spacing:.06em;margin-bottom:.4rem}
+.pin-box p{color:var(--muted);font-size:.85rem;margin-bottom:1.5rem}
+#pinInput{
+  text-align:center;font-size:1.8rem;font-weight:700;
+  letter-spacing:.4em;width:100%;margin-bottom:.9rem;
+}
+.pin-err{color:var(--red);font-size:.8rem;margin-top:.6rem;display:none}
+
+/* TOAST */
+.toast{
+  position:fixed;bottom:1.75rem;right:1.75rem;
+  background:var(--bg3);border:1px solid var(--border2);
+  border-radius:12px;padding:.85rem 1.25rem;z-index:9999;
+  font-size:.85rem;display:flex;align-items:center;gap:.65rem;
+  transform:translateY(80px);opacity:0;transition:all .3s;
+  max-width:300px;box-shadow:0 20px 40px rgba(0,0,0,.6);
+}
+.toast.show{transform:none;opacity:1}
+.toast.ok{border-color:rgba(0,229,160,.3)}
+.toast.err{border-color:rgba(255,59,92,.3)}
+
+/* ADD BLOCK FORM */
+.add-block-row{
+  display:flex;gap:.5rem;align-items:flex-end;
+  margin-bottom:.85rem;
+}
+.add-block-row input{flex:1}
+.add-block-row select{width:140px;flex-shrink:0}
+
+/* SEARCH HINT */
+.search-hint{
+  font-size:.72rem;color:var(--muted);
+  background:var(--bg4);border:1px solid var(--border);
+  border-radius:6px;padding:.4rem .75rem;margin-top:.3rem;
+  display:none;
+}
+
+@media(max-width:640px){
+  header{padding:0 1rem}
+  .day-hero{padding:1.75rem 1rem 1rem}
+  .day-nav{padding:0 1rem 1.25rem}
+  .blocks-wrap{padding:0 1rem 3rem}
+  .player-wrap,.admin-wrap{padding:1rem}
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="logo">Fit<span>Flow</span><sub>PRO</sub></div>
+  <div class="header-actions">
+    <button class="hbtn" onclick="goHome()">🏠 Início</button>
+    <button class="hbtn admin-btn" onclick="openAdmin()">⚙ Admin</button>
+  </div>
+</header>
+
+<!-- PIN OVERLAY -->
+<div class="pin-ov" id="pinOv">
+  <div class="pin-box">
+    <div class="pin-icon">🔐</div>
+    <h3>Área Admin</h3>
+    <p>Digite o PIN para acessar o painel</p>
+    <input type="password" id="pinInput" placeholder="••••" maxlength="4"
+      onkeydown="if(event.key==='Enter')checkPin()">
+    <button class="btn btn-accent" style="width:100%" onclick="checkPin()">Entrar</button>
+    <button class="btn btn-ghost" style="width:100%;margin-top:.5rem" onclick="closePinOv()">Cancelar</button>
+    <div class="pin-err" id="pinErr">PIN incorreto. Tente novamente.</div>
+  </div>
+</div>
+
+<!-- EDIT EXERCISE MODAL -->
+<div class="modal-ov" id="editModal">
+  <div class="modal">
+    <div class="modal-hd">
+      <h3>✏ Editar Exercício</h3>
+      <button class="close-x" onclick="closeEditModal()">✕</button>
+    </div>
+    <div class="fgrid">
+      <div class="fg full">
+        <label>Nome do Exercício *</label>
+        <input type="text" id="eeName" placeholder="Ex: Supino Reto com Barra">
+      </div>
+      <div class="fg">
+        <label>Séries</label>
+        <input type="text" id="eeSeries" placeholder="Ex: 4">
+      </div>
+      <div class="fg">
+        <label>Repetições</label>
+        <input type="text" id="eeReps" placeholder="Ex: 10-12">
+      </div>
+      <div class="fg">
+        <label>Descanso</label>
+        <input type="text" id="eeRest" placeholder="Ex: 60s">
+      </div>
+      <div class="fg">
+        <label>Emoji</label>
+        <input type="text" id="eeEmoji" placeholder="Ex: 💪">
+      </div>
+      <div class="fg full">
+        <label>Link YouTube (opcional — se vazio, busca automático)</label>
+        <input type="url" id="eeUrl" placeholder="https://youtube.com/watch?v=...">
+      </div>
+      <div class="fg full">
+        <label>Observações / Dicas</label>
+        <textarea id="eeObs" placeholder="Dicas de execução, variações..."></textarea>
+      </div>
+    </div>
+    <div class="ffoot">
+      <button class="btn btn-ghost" onclick="closeEditModal()">Cancelar</button>
+      <button class="btn btn-accent" onclick="saveEditEx()">💾 Salvar</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"><span id="toastMsg"></span></div>
+
+<!-- ======= HOME VIEW ======= -->
+<div class="view active" id="view-home">
+  <div class="day-hero">
+    <div class="day-label" id="heroLabel">📅 Hoje</div>
+    <h1 id="heroTitle">Carregando...</h1>
+    <p class="day-subtitle" id="heroSub"></p>
+  </div>
+
+  <div class="day-nav" id="dayNav"></div>
+
+  <div class="blocks-wrap" id="mainContent"></div>
+</div>
+
+<!-- ======= PLAYER VIEW ======= -->
+<div class="view" id="view-player">
+  <div class="player-wrap">
+    <button class="back-btn" id="playerBackBtn">← Voltar</button>
+    <div class="player-layout">
+      <div>
+        <div class="yt-frame" id="ytFrame"></div>
+        <div class="player-meta">
+          <div class="p-category" id="pCat"></div>
+          <h2 class="p-name" id="pName"></h2>
+          <div class="p-chips" id="pChips"></div>
+          <p class="p-obs" id="pObs"></p>
+        </div>
+      </div>
+      <div>
+        <div class="side-card">
+          <div class="side-title">📋 Outros exercícios hoje</div>
+          <div id="relList"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ======= ADMIN VIEW ======= -->
+<div class="view" id="view-admin">
+  <div class="admin-wrap">
+    <button class="back-btn" onclick="goHome()">← Voltar ao início</button>
+    <div class="admin-top-bar">
+      <div>
+        <h2>Painel Admin</h2>
+        <p>Gerencie os treinos de cada dia da semana</p>
+      </div>
+      <button class="btn btn-red btn-sm" onclick="resetAll()" style="flex-shrink:0">🗑 Resetar tudo</button>
+    </div>
+
+    <div class="tab-bar" id="adminTabs"></div>
+    <div id="adminTabContents"></div>
+  </div>
+</div>
+
+<script>
+// ============ DATA ============
+const DAYS = ['Domingo','Segunda','Terça','Quarta','Quinta','Sexta','Sábado'];
+const DAYS_SHORT = ['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
+const PIN = "1234";
+const KEY = "fitflow_pro_v3";
+
+let data = null;
+let currentViewDay = new Date().getDay();
+let playerBackDay = null;
+let editingExRef = null; // {dayIdx, blockIdx, exIdx}
+
+function defaultData() {
+  return {
+    days: DAYS.map((name, i) => ({
+      name,
+      isRest: i === 0 || i === 6,
+      blocks: i === 1 ? [
+        { name: 'Pernas & Glúteos', icon: '🦵', exercises: [
+          { id: uid(), name: 'Agachamento Livre', series: '4', reps: '10-12', rest: '90s', emoji: '🏋️', obs: 'Desça até 90°, joelhos alinhados com os pés.', url: '', ytId: '' },
+          { id: uid(), name: 'Leg Press 45°', series: '3', reps: '12-15', rest: '60s', emoji: '💪', obs: '', url: '', ytId: '' },
+          { id: uid(), name: 'Stiff', series: '3', reps: '12', rest: '60s', emoji: '🔥', obs: 'Mantenha as costas retas durante todo o movimento.', url: '', ytId: '' },
+          { id: uid(), name: 'Glúteo no Cabo', series: '4', reps: '15', rest: '45s', emoji: '⚡', obs: '', url: '', ytId: '' },
+        ]},
+        { name: 'Cardio', icon: '🔥', exercises: [
+          { id: uid(), name: 'HIIT na Esteira', series: '1', reps: '20 min', rest: '—', emoji: '🏃', obs: '30s sprint / 60s caminhada. Repita por 20 minutos.', url: '', ytId: '' },
+        ]}
+      ] : i === 2 ? [
+        { name: 'Peito & Tríceps', icon: '💪', exercises: [
+          { id: uid(), name: 'Supino Reto com Barra', series: '4', reps: '8-10', rest: '90s', emoji: '🏋️', obs: '', url: '', ytId: '' },
+          { id: uid(), name: 'Crucifixo Inclinado', series: '3', reps: '12', rest: '60s', emoji: '💪', obs: '', url: '', ytId: '' },
+          { id: uid(), name: 'Tríceps Pulley', series: '3', reps: '12-15', rest: '60s', emoji: '⚡', obs: '', url: '', ytId: '' },
+        ]}
+      ] : i === 3 ? [
+        { name: 'Costas & Bíceps', icon: '🏋️', exercises: [
+          { id: uid(), name: 'Puxada Frontal', series: '4', reps: '10-12', rest: '75s', emoji: '💪', obs: '', url: '', ytId: '' },
+          { id: uid(), name: 'Remada Curvada', series: '3', reps: '10', rest: '75s', emoji: '🔥', obs: '', url: '', ytId: '' },
+          { id: uid(), name: 'Rosca Direta', series: '3', reps: '12', rest: '60s', emoji: '⚡', obs: '', url: '', ytId: '' },
+        ]}
+      ] : i === 4 ? [
+        { name: 'Ombros & Core', icon: '🧠', exercises: [
+          { id: uid(), name: 'Desenvolvimento com Halteres', series: '4', reps: '10-12', rest: '75s', emoji: '🏋️', obs: '', url: '', ytId: '' },
+          { id: uid(), name: 'Elevação Lateral', series: '3', reps: '15', rest: '60s', emoji: '💪', obs: '', url: '', ytId: '' },
+          { id: uid(), name: 'Prancha', series: '3', reps: '40s', rest: '30s', emoji: '🔥', obs: 'Mantenha o corpo rígido e respire normalmente.', url: '', ytId: '' },
+        ]}
+      ] : i === 5 ? [
+        { name: 'Cardio & Flexibilidade', icon: '🧘', exercises: [
+          { id: uid(), name: 'Corrida Moderada', series: '1', reps: '30 min', rest: '—', emoji: '🏃', obs: '', url: '', ytId: '' },
+          { id: uid(), name: 'Yoga Flow', series: '1', reps: '15 min', rest: '—', emoji: '🧘', obs: '', url: '', ytId: '' },
+        ]}
+      ] : []
+    }))
+  };
+}
+
+function uid(){ return Math.random().toString(36).slice(2,9) }
+function load(){ const s=localStorage.getItem(KEY); data=s?JSON.parse(s):defaultData() }
+function save(){ localStorage.setItem(KEY,JSON.stringify(data)) }
+
+// ============ YOUTUBE SEARCH ============
+function ytSearchUrl(name){
+  const q=encodeURIComponent(name+' exercício como fazer');
+  return `https://www.youtube.com/results?search_query=${q}`;
+}
+function ytEmbedFromSearch(name){
+  // Returns YouTube search embed (no API key needed)
+  const q=encodeURIComponent(name+' exercício execução');
+  return `https://www.youtube.com/embed?listType=search&list=${q}&autoplay=1`;
+}
+function getYtId(url){
+  if(!url)return null;
+  const m=url.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/)([a-zA-Z0-9_-]{11})/);
+  return m?m[1]:null;
+}
+function ytThumb(id){ return id?`https://img.youtube.com/vi/${id}/mqdefault.jpg`:null }
+
+// ============ VIEW SWITCHING ============
+function showView(name){
+  document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
+  document.getElementById('view-'+name).classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function goHome(){
+  renderHome();
+  showView('home');
+}
+
+// ============ HOME ============
+function renderHome(){
+  renderDayNav();
+  renderDayContent(currentViewDay);
+}
+
+function renderDayNav(){
+  const today=new Date().getDay();
+  const nav=document.getElementById('dayNav');
+  nav.innerHTML=DAYS.map((d,i)=>`
+    <span class="day-pill${i===currentViewDay?' today':''}" onclick="switchDay(${i})">
+      ${i===today?'📍 ':''}${DAYS_SHORT[i]}${i===today?' (Hoje)':''}
+    </span>
+  `).join('');
+}
+
+function switchDay(i){
+  currentViewDay=i;
+  renderHome();
+}
+
+function renderDayContent(di){
+  const today=new Date().getDay();
+  const day=data.days[di];
+  const hero=document.getElementById('heroTitle');
+  const sub=document.getElementById('heroSub');
+  const label=document.getElementById('heroLabel');
+  const content=document.getElementById('mainContent');
+
+  label.textContent=di===today?'📅 Treino de hoje':`📅 ${DAYS[di]}`;
+
+  if(day.isRest){
+    hero.innerHTML='Dia de <em>Descanso</em>';
+    sub.textContent='Recuperação é parte do treino. Descanse, hidrate-se e prepare-se para o próximo dia!';
+    content.innerHTML=`
+      <div class="rest-screen">
+        <div class="rest-icon">😴</div>
+        <h2>Dia de Descanso</h2>
+        <p>Seu corpo precisa se recuperar para crescer mais forte. Aproveite!</p>
+      </div>`;
+    return;
+  }
+
+  const totalEx=day.blocks.reduce((s,b)=>s+b.exercises.length,0);
+  hero.innerHTML=day.blocks.map(b=>`<em>${b.name}</em>`).join(' + ')||'Treino do Dia';
+  sub.textContent=`${day.blocks.length} bloco${day.blocks.length!==1?'s':''} · ${totalEx} exercício${totalEx!==1?'s':''}`;
+
+  if(!day.blocks.length){
+    content.innerHTML=`
+      <div class="rest-screen">
+        <div class="rest-icon">📭</div>
+        <h2>Sem treinos cadastrados</h2>
+        <p>Acesse o painel admin para adicionar exercícios a este dia.</p>
+      </div>`;
+    return;
+  }
+
+  content.innerHTML=day.blocks.map((block,bi)=>`
+    <div class="block-section">
+      <div class="block-header">
+        <span class="block-icon">${block.icon||'💪'}</span>
+        <span class="block-title">${block.name}</span>
+        <span class="block-count">${block.exercises.length} exercício${block.exercises.length!==1?'s':''}</span>
+      </div>
+      <div class="exercises-grid">
+        ${block.exercises.map((ex,ei)=>renderExCard(ex,di,bi,ei)).join('')}
+      </div>
+    </div>
+  `).join('');
+}
+
+function renderExCard(ex,di,bi,ei){
+  const thumb=ex.ytId?ytThumb(ex.ytId):null;
+  return `
+  <div class="ex-card" onclick="openPlayer(${di},${bi},${ei})">
+    <div class="ex-thumb">
+      ${thumb
+        ? `<img src="${thumb}" onerror="this.parentNode.innerHTML='<div class=\\'ex-thumb-placeholder\\'>${ex.emoji||'💪'}</div>'">`
+        : `<div class="ex-thumb-placeholder">${ex.emoji||'💪'}</div>`
+      }
+      <div class="play-hover"><div class="play-circle">▶</div></div>
+      <div class="yt-badge">▶ YouTube</div>
+    </div>
+    <div class="ex-body">
+      <div class="ex-name">${ex.name}</div>
+      <div class="ex-detail">
+        ${ex.series?`<span class="ex-chip chip-sets">📊 ${ex.series}x</span>`:''}
+        ${ex.reps?`<span class="ex-chip chip-reps">🔄 ${ex.reps}</span>`:''}
+        ${ex.rest&&ex.rest!=='—'?`<span class="ex-chip chip-rest">⏱ ${ex.rest}</span>`:''}
+      </div>
+      ${ex.obs?`<div class="ex-obs">${ex.obs}</div>`:''}
+    </div>
+  </div>`;
+}
+
+// ============ PLAYER ============
+function openPlayer(di,bi,ei){
+  playerBackDay=di;
+  const day=data.days[di];
+  const block=day.blocks[bi];
+  const ex=block.exercises[ei];
+
+  // set back button
+  document.getElementById('playerBackBtn').onclick=()=>{
+    document.getElementById('ytFrame').innerHTML='';
+    goHome();
+  };
+
+  // render video
+  const frame=document.getElementById('ytFrame');
+  if(ex.url&&getYtId(ex.url)){
+    frame.innerHTML=`<iframe src="https://www.youtube.com/embed/${getYtId(ex.url)}?autoplay=1&rel=0" allowfullscreen allow="autoplay;encrypted-media"></iframe>`;
+  } else {
+    // YouTube search embed
+    const q=encodeURIComponent(ex.name+' exercício execução correto');
+    frame.innerHTML=`<iframe src="https://www.youtube.com/embed?listType=search&list=${q}&autoplay=1&rel=0" allowfullscreen allow="autoplay;encrypted-media"></iframe>`;
+  }
+
+  document.getElementById('pCat').textContent=`${block.icon||''} ${block.name}`;
+  document.getElementById('pName').textContent=ex.name;
+  document.getElementById('pChips').innerHTML=[
+    ex.series?`<span class="ex-chip chip-sets">📊 ${ex.series} séries</span>`:'',
+    ex.reps?`<span class="ex-chip chip-reps">🔄 ${ex.reps} reps</span>`:'',
+    ex.rest&&ex.rest!=='—'?`<span class="ex-chip chip-rest">⏱ ${ex.rest} descanso</span>`:'',
+  ].filter(Boolean).join('');
+  document.getElementById('pObs').textContent=ex.obs||'';
+
+  // related
+  const allEx=[];
+  day.blocks.forEach((b,bii)=>b.exercises.forEach((e,eii)=>{
+    if(bii!==bi||eii!==ei) allEx.push({ex:e,bi:bii,ei:eii,blockName:b.name,blockIcon:b.icon});
+  }));
+
+  document.getElementById('relList').innerHTML=allEx.slice(0,8).map(r=>`
+    <div class="rel-item" onclick="openPlayer(${di},${r.bi},${r.ei})">
+      <div class="rel-thumb-sm">
+        ${r.ex.ytId?`<img src="${ytThumb(r.ex.ytId)}" onerror="this.parentNode.textContent='${r.ex.emoji||'💪'}'">`:r.ex.emoji||'💪'}
+      </div>
+      <div>
+        <div class="rel-block">${r.blockIcon||''} ${r.blockName}</div>
+        <div class="rel-name">${r.ex.name}</div>
+      </div>
+    </div>
+  `).join('')||'<p style="color:var(--muted);font-size:.82rem">Sem outros exercícios hoje.</p>';
+
+  showView('player');
+}
+
+// ============ ADMIN ============
+function openAdmin(){
+  document.getElementById('pinOv').classList.add('open');
+  document.getElementById('pinInput').value='';
+  document.getElementById('pinErr').style.display='none';
+  setTimeout(()=>document.getElementById('pinInput').focus(),100);
+}
+function closePinOv(){ document.getElementById('pinOv').classList.remove('open') }
+function checkPin(){
+  if(document.getElementById('pinInput').value===PIN){
+    closePinOv(); renderAdmin(); showView('admin');
+  } else {
+    document.getElementById('pinErr').style.display='block';
+    document.getElementById('pinInput').value='';
+  }
+}
+
+let activeTab=1; // default segunda
+function renderAdmin(){
+  // TABS
+  const tabs=document.getElementById('adminTabs');
+  const contents=document.getElementById('adminTabContents');
+  tabs.innerHTML=DAYS.map((d,i)=>{
+    const hasContent=data.days[i].blocks.some(b=>b.exercises.length>0);
+    return `<button class="tab-btn${i===activeTab?' active':''}${hasContent&&i===activeTab?' has-content':''}" onclick="switchAdminTab(${i})">${DAYS_SHORT[i]}</button>`;
+  }).join('');
+  renderAdminTab(activeTab);
+}
+
+function switchAdminTab(i){
+  activeTab=i;
+  renderAdmin();
+}
+
+function renderAdminTab(di){
+  const day=data.days[di];
+  const contents=document.getElementById('adminTabContents');
+
+  contents.innerHTML=`
+    <div class="fcard">
+      <div class="fcard-header">
+        <div class="fcard-title">⚙ Configuração do Dia — ${day.name}</div>
+        <div class="toggle-wrap">
+          <div class="toggle${day.isRest?' on':''}" id="restToggle" onclick="toggleRest(${di})"></div>
+          <span class="toggle-label">Dia de descanso</span>
+        </div>
+      </div>
+      ${day.isRest?`<p style="color:var(--muted);font-size:.85rem">Este dia está marcado como descanso. Desative para adicionar treinos.</p>`:`
+        <div class="add-block-row">
+          <input type="text" id="newBlockName" placeholder="Nome do bloco (ex: Pernas & Glúteos)">
+          <input type="text" id="newBlockIcon" placeholder="Emoji" style="width:80px">
+          <button class="btn btn-accent btn-sm" onclick="addBlock(${di})">+ Bloco</button>
+        </div>
+        <div id="blocksManage">
+          ${day.blocks.length===0?`<p style="color:var(--muted);font-size:.85rem;padding:.5rem 0">Nenhum bloco. Adicione um acima.</p>`:
+            day.blocks.map((b,bi)=>renderBlockManage(di,bi,b)).join('')
+          }
+        </div>
+      `}
+    </div>
+  `;
+}
+
+function renderBlockManage(di,bi,block){
+  return `
+  <div class="fcard" style="margin-bottom:.75rem;padding:1.1rem">
+    <div class="block-manage-header">
+      <span class="block-icon" style="font-size:1.2rem">${block.icon||'💪'}</span>
+      <span class="block-manage-name">${block.name}</span>
+      <span class="block-manage-count">${block.exercises.length} exercício${block.exercises.length!==1?'s':''}</span>
+      <div class="block-manage-actions">
+        <button class="btn btn-red btn-sm" onclick="deleteBlock(${di},${bi})">🗑</button>
+      </div>
+    </div>
+
+    <div style="margin-top:1rem">
+      ${block.exercises.map((ex,ei)=>renderExListItem(di,bi,ei,ex)).join('')}
+    </div>
+
+    <!-- ADD EXERCISE FORM -->
+    <div style="margin-top:.75rem;padding-top:.75rem;border-top:1px solid var(--border)">
+      <div class="fgrid">
+        <div class="fg full">
+          <label>Nome do Exercício *</label>
+          <input type="text" id="exName_${di}_${bi}" placeholder="Ex: Supino Reto com Barra">
+          <div class="search-hint" id="hint_${di}_${bi}">🔍 O vídeo será buscado automaticamente no YouTube pelo nome</div>
+        </div>
+        <div class="fg"><label>Séries</label><input type="text" id="exSeries_${di}_${bi}" placeholder="4"></div>
+        <div class="fg"><label>Repetições</label><input type="text" id="exReps_${di}_${bi}" placeholder="10-12"></div>
+        <div class="fg"><label>Descanso</label><input type="text" id="exRest_${di}_${bi}" placeholder="60s"></div>
+        <div class="fg"><label>Emoji</label><input type="text" id="exEmoji_${di}_${bi}" placeholder="💪"></div>
+        <div class="fg full">
+          <label>Link YouTube (opcional)</label>
+          <input type="url" id="exUrl_${di}_${bi}" placeholder="Cole o link ou deixe vazio para busca automática">
+        </div>
+        <div class="fg full">
+          <label>Observações</label>
+          <textarea id="exObs_${di}_${bi}" placeholder="Dicas de execução..."></textarea>
+        </div>
+      </div>
+      <div class="ffoot" style="margin-top:.85rem">
+        <button class="btn btn-accent btn-sm" onclick="addExercise(${di},${bi})">+ Adicionar Exercício</button>
+      </div>
+    </div>
+  </div>`;
+}
+
+function renderExListItem(di,bi,ei,ex){
+  const thumb=ex.ytId?ytThumb(ex.ytId):null;
+  return `
+  <div class="ex-list-item">
+    <div class="ex-list-thumb">
+      ${thumb?`<img src="${thumb}" onerror="this.parentNode.textContent='${ex.emoji||'💪'}'">`:(ex.emoji||'💪')}
+    </div>
+    <div class="ex-list-info">
+      <div class="ex-list-name">${ex.name}</div>
+      <div class="ex-list-meta">
+        ${[ex.series?`${ex.series}x`:null, ex.reps||null, ex.rest&&ex.rest!=='—'?`descanso ${ex.rest}`:null].filter(Boolean).join(' · ')}
+      </div>
+    </div>
+    <div class="ex-list-actions">
+      <button class="btn btn-ghost btn-sm" onclick="openEditEx(${di},${bi},${ei})">✏</button>
+      <button class="btn btn-red btn-sm" onclick="deleteEx(${di},${bi},${ei})">🗑</button>
+    </div>
+  </div>`;
+}
+
+// ============ ADMIN ACTIONS ============
+function toggleRest(di){
+  data.days[di].isRest=!data.days[di].isRest;
+  save(); renderAdminTab(di);
+}
+
+function addBlock(di){
+  const name=document.getElementById('newBlockName').value.trim();
+  if(!name){showToast('❗ Informe o nome do bloco','err');return;}
+  const icon=document.getElementById('newBlockIcon').value.trim()||'💪';
+  data.days[di].blocks.push({name,icon,exercises:[]});
+  save(); renderAdmin(); showToast('✅ Bloco adicionado!','ok');
+}
+
+function deleteBlock(di,bi){
+  if(!confirm('Remover este bloco e todos os exercícios?'))return;
+  data.days[di].blocks.splice(bi,1);
+  save(); renderAdmin(); showToast('🗑 Bloco removido','ok');
+}
+
+function addExercise(di,bi){
+  const name=document.getElementById(`exName_${di}_${bi}`).value.trim();
+  if(!name){showToast('❗ Informe o nome do exercício','err');return;}
+
+  const url=document.getElementById(`exUrl_${di}_${bi}`).value.trim();
+  const ytId=getYtId(url)||'';
+
+  const ex={
+    id:uid(),
+    name,
+    series:document.getElementById(`exSeries_${di}_${bi}`).value.trim(),
+    reps:document.getElementById(`exReps_${di}_${bi}`).value.trim(),
+    rest:document.getElementById(`exRest_${di}_${bi}`).value.trim(),
+    emoji:document.getElementById(`exEmoji_${di}_${bi}`).value.trim()||'💪',
+    url,
+    ytId,
+    obs:document.getElementById(`exObs_${di}_${bi}`).value.trim()
+  };
+
+  data.days[di].blocks[bi].exercises.push(ex);
+  save(); renderAdmin();
+  showToast(`✅ "${name}" adicionado!`,'ok');
+}
+
+function deleteEx(di,bi,ei){
+  const name=data.days[di].blocks[bi].exercises[ei].name;
+  if(!confirm(`Remover "${name}"?`))return;
+  data.days[di].blocks[bi].exercises.splice(ei,1);
+  save(); renderAdmin(); showToast('🗑 Exercício removido','ok');
+}
+
+// EDIT MODAL
+function openEditEx(di,bi,ei){
+  editingExRef={di,bi,ei};
+  const ex=data.days[di].blocks[bi].exercises[ei];
+  document.getElementById('eeName').value=ex.name;
+  document.getElementById('eeSeries').value=ex.series||'';
+  document.getElementById('eeReps').value=ex.reps||'';
+  document.getElementById('eeRest').value=ex.rest||'';
+  document.getElementById('eeEmoji').value=ex.emoji||'';
+  document.getElementById('eeUrl').value=ex.url||'';
+  document.getElementById('eeObs').value=ex.obs||'';
+  document.getElementById('editModal').classList.add('open');
+}
+function closeEditModal(){
+  document.getElementById('editModal').classList.remove('open');
+  editingExRef=null;
+}
+function saveEditEx(){
+  if(!editingExRef)return;
+  const {di,bi,ei}=editingExRef;
+  const url=document.getElementById('eeUrl').value.trim();
+  const ytId=getYtId(url)||'';
+  const ex=data.days[di].blocks[bi].exercises[ei];
+  Object.assign(ex,{
+    name:document.getElementById('eeName').value.trim(),
+    series:document.getElementById('eeSeries').value.trim(),
+    reps:document.getElementById('eeReps').value.trim(),
+    rest:document.getElementById('eeRest').value.trim(),
+    emoji:document.getElementById('eeEmoji').value.trim()||'💪',
+    url, ytId,
+    obs:document.getElementById('eeObs').value.trim()
+  });
+  save(); closeEditModal(); renderAdmin();
+  showToast('✅ Exercício atualizado!','ok');
+}
+
+function resetAll(){
+  if(!confirm('ATENÇÃO: Apagar TODOS os dados e restaurar padrão?'))return;
+  data=defaultData(); save(); renderAdmin();
+  showToast('🔄 Dados resetados para o padrão','ok');
+}
+
+// ============ TOAST ============
+function showToast(msg,type='ok'){
+  const t=document.getElementById('toast');
+  document.getElementById('toastMsg').textContent=msg;
+  t.className=`toast ${type} show`;
+  setTimeout(()=>t.classList.remove('show'),3000);
+}
+
+// ============ SHOW HINT ON EXERCISE NAME FIELD ============
+document.addEventListener('focus',e=>{
+  if(e.target.id&&e.target.id.startsWith('exName_')){
+    const hint=document.getElementById('hint_'+e.target.id.slice(7));
+    if(hint) hint.style.display='block';
+  }
+},true);
+
+// ============ INIT ============
+load();
+renderHome();
+</script>
+</body>
+</html>
